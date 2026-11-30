@@ -1,0 +1,54 @@
+:root {
+  --page-bg: #f6f5f1;
+  --text-primary: #1f2328;
+  --text-secondary: #5b616b;
+  --accent: #2f6fdf;
+  --accent-soft: #e7effc;
+  --accent-strong: #1d4ea6;
+  --hover-bg: rgb(0 0 0 / 4%);
+  --caption-bg: #ffffff;
+
+  /* 白板 */
+  --board-bg: #fdfdfb;
+  --board-edge: #d9d6cc;
+  --board-font: 'Segoe Print', 'Bradley Hand', 'DFKai-SB', '標楷體', 'BiauKai', 'KaiTi', cursive;
+  --ink-ink: #22262c;
+  --ink-blue: #2563c9;
+  --ink-red: #d03b34;
+  --ink-green: #23864a;
+
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    'Noto Sans TC',
+    'Microsoft JhengHei',
+    sans-serif;
+  color: var(--text-primary);
+  background: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--page-bg);
+}
+
+/* 白板墨水顏色（內容文字與標註共用） */
+.ink-ink {
+  color: var(--ink-ink);
+}
+.ink-blue {
+  color: var(--ink-blue);
+}
+.ink-red {
+  color: var(--ink-red);
+}
+.ink-green {
+  color: var(--ink-green);
+}
