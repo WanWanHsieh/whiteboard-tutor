@@ -1,0 +1,35 @@
+[project]
+name = "whiteboard-tutor-backend"
+version = "0.1.0"
+description = "Whiteboard Tutor API: generates step-by-step whiteboard lesson scripts"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "anthropic>=2.14.0",
+    "fastapi>=0.165.0",
+    "pydantic-settings>=2.16.3",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+# 中文註解與字串使用全形標點是刻意的
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+# 提示詞內文以完整句子撰寫，不強制換行
+"app/services/generators/claude.py" = ["E501"]

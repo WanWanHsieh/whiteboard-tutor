@@ -1,14 +1,18 @@
 <script setup lang="ts">
-import { computed, shallowRef } from 'vue'
-import { NSelect, NTag } from 'naive-ui'
+import { computed, nextTick, shallowRef } from 'vue'
+import { NAlert, NSelect, NTag } from 'naive-ui'
 import { useI18n } from 'vue-i18n'
+import AskQuestionForm from '@/components/AskQuestionForm.vue'
 import NarrationCaption from '@/components/player/NarrationCaption.vue'
 import PlayerControls from '@/components/player/PlayerControls.vue'
 import StepList from '@/components/player/StepList.vue'
+import BoardPreparing from '@/components/whiteboard/BoardPreparing.vue'
 import WhiteboardStage from '@/components/whiteboard/WhiteboardStage.vue'
+import { useApiMeta } from '@/composables/useApiMeta'
+import { useLessonGenerator } from '@/composables/useLessonGenerator'
 import { useLessonPlayer } from '@/composables/useLessonPlayer'
 import { sampleLessons } from '@/data/lessons'
-import type { Lesson } from '@/types/lesson'
+import type { Lesson, LessonLocale } from '@/types/lesson'
 import { boardHeightFor } from '@/whiteboard/layout'
 
 const { t, locale } = useI18n()
@@ -16,13 +20,18 @@ const { t, locale } = useI18n()
 const firstLesson = sampleLessons[0]
 if (!firstLesson) throw new Error('No sample lessons defined')
 
-// 預設挑選與介面語言相同的範例
-const selectedId = shallowRef(
-  (sampleLessons.find((l) => l.locale === locale.value) ?? firstLesson).id,
+// 目前在白板上的課程：範例或剛產生的課程。預設挑選與介面語言相同的範例
+const lesson = shallowRef<Lesson>(
+  sampleLessons.find((l) => l.locale === locale.value) ?? firstLesson,
 )
-const lesson = computed<Lesson>(
-  () => sampleLessons.find((l) => l.id === selectedId.value) ?? firstLesson,
-)
+
+const selectedSampleId = computed<string | null>({
+  get: () => (sampleLessons.some((l) => l.id === lesson.value.id) ? lesson.value.id : null),
+  set: (id) => {
+    const sample = sampleLessons.find((l) => l.id === id)
+    if (sample) lesson.value = sample
+  },
+})
 
 const lessonOptions = computed(() =>
   sampleLessons.map((l) => ({
@@ -36,15 +45,53 @@ const boardHeight = computed(() => boardHeightFor(lesson.value))
 const player = useLessonPlayer(lesson)
 const { stepIndex, isPlaying, isAtEnd, stepCount, currentStep, elements } = player
 const narration = computed(() => currentStep.value?.narration ?? null)
+
+const { meta, available } = useApiMeta()
+const demoQuestions = computed(() => meta.value?.demoQuestions ?? [])
+const generator = useLessonGenerator()
+const { pending, errorCode } = generator
+
+async function onAsk({
+  question,
+  locale: narrationLocale,
+}: {
+  question: string
+  locale: LessonLocale
+}) {
+  const generated = await generator.request(question, narrationLocale)
+  if (!generated) return
+  lesson.value = generated
+  // 等播放器因換課重置後再開始自動播放
+  await nextTick()
+  player.play()
+}
 </script>
 
 <template>
   <section class="lesson-view">
+    <AskQuestionForm
+      :pending="pending"
+      :mode="meta?.mode ?? null"
+      :available="available"
+      :demo-questions="demoQuestions"
+      @submit="onAsk"
+    />
+    <NAlert
+      v-if="errorCode"
+      type="error"
+      closable
+      :title="t('errors.title')"
+      @close="generator.clearError"
+    >
+      {{ t(`errors.${errorCode}`) }}
+    </NAlert>
+
     <div class="lesson-header">
       <NSelect
-        v-model:value="selectedId"
+        v-model:value="selectedSampleId"
         class="lesson-select"
         :options="lessonOptions"
+        :placeholder="t('lesson.pick')"
         :aria-label="t('lesson.pick')"
       />
       <div class="question">
@@ -56,7 +103,9 @@ const narration = computed(() => currentStep.value?.narration ?? null)
 
     <div class="lesson-body">
       <div class="lesson-main">
+        <BoardPreparing v-if="pending" />
         <WhiteboardStage
+          v-else
           :key="lesson.id"
           :elements="elements"
           :height="boardHeight"

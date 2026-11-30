@@ -1,0 +1,51 @@
+{
+  "question": "What's the difference between a and an?",
+  "title": "A or an?",
+  "locale": "en",
+  "subject": "english",
+  "steps": [
+    {
+      "id": "s1",
+      "narration": "A and an mean the same thing. The only question is which one sounds right before the next word.",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "a or an?", "row": 0, "size": "lg", "color": "blue" }
+      ]
+    },
+    {
+      "id": "s2",
+      "narration": "Use a before a consonant sound, and an before a vowel sound. Listen to the sound, not the letter.",
+      "elements": [
+        { "id": "rule-a", "kind": "text", "content": "a + consonant sound", "row": 1, "col": 0 },
+        { "id": "rule-an", "kind": "text", "content": "an + vowel sound", "row": 1, "col": 2 }
+      ]
+    },
+    {
+      "id": "s3",
+      "narration": "So we say a cat and a university, but an apple and an hour.",
+      "elements": [
+        { "id": "ex-cat", "kind": "text", "content": "a cat", "row": 3, "col": 0, "size": "lg" },
+        { "id": "ex-uni", "kind": "text", "content": "a university", "row": 4, "col": 0, "size": "lg" },
+        { "id": "ex-apple", "kind": "text", "content": "an apple", "row": 3, "col": 2, "size": "lg" },
+        { "id": "ex-hour", "kind": "text", "content": "an hour", "row": 4, "col": 2, "size": "lg" },
+        { "id": "arrow-a", "kind": "arrow", "from": "rule-a", "to": "ex-cat" },
+        { "id": "arrow-an", "kind": "arrow", "from": "rule-an", "to": "ex-apple" }
+      ]
+    },
+    {
+      "id": "s4",
+      "narration": "University starts with a Y sound, so it takes a. In hour, the h is silent, so it starts with a vowel sound and takes an.",
+      "elements": [
+        { "id": "u-uni", "kind": "underline", "target": "ex-uni", "label": "/ˌjuːnɪˈvɜːsəti/", "color": "green" },
+        { "id": "u-hour", "kind": "underline", "target": "ex-hour", "label": "/ˈaʊə/ silent h", "color": "green" }
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "Remember: listen to the sound, don't just look at the letter.",
+      "elements": [
+        { "id": "tip", "kind": "text", "content": "Listen, don't look!", "row": 6, "size": "lg", "color": "red" },
+        { "id": "tip-box", "kind": "box", "target": "tip", "color": "red" }
+      ]
+    }
+  ]
+}

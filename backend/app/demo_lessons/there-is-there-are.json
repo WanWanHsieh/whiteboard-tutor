@@ -1,0 +1,49 @@
+{
+  "question": "there is 和 there are 怎麼分？",
+  "title": "there is 還是 there are？",
+  "locale": "zh-TW",
+  "subject": "english",
+  "steps": [
+    {
+      "id": "s1",
+      "narration": "要用 is 還是 are，看的是後面接的名詞是單數還是複數。",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "there is / there are", "row": 0, "size": "lg", "color": "blue" }
+      ]
+    },
+    {
+      "id": "s2",
+      "narration": "單數名詞或不可數名詞用 there is；複數名詞用 there are。",
+      "elements": [
+        { "id": "rule-is", "kind": "text", "content": "is + 單數／不可數", "row": 1, "col": 0 },
+        { "id": "rule-are", "kind": "text", "content": "are + 複數", "row": 1, "col": 2 }
+      ]
+    },
+    {
+      "id": "s3",
+      "narration": "例如 There is a book，一本書用 is；There are two books，兩本書用 are。",
+      "elements": [
+        { "id": "ex-is", "kind": "text", "content": "There is a book.", "row": 3, "col": 0 },
+        { "id": "ex-are", "kind": "text", "content": "There are two books.", "row": 3, "col": 2 },
+        { "id": "arrow-is", "kind": "arrow", "from": "rule-is", "to": "ex-is" },
+        { "id": "arrow-are", "kind": "arrow", "from": "rule-are", "to": "ex-are" }
+      ]
+    },
+    {
+      "id": "s4",
+      "narration": "水 water 是不可數名詞，所以也用 is：There is some water。",
+      "elements": [
+        { "id": "ex-water", "kind": "text", "content": "There is some water.", "row": 5, "col": 0, "size": "lg" },
+        { "id": "u-water", "kind": "underline", "target": "ex-water", "label": "water 不可數 → is", "color": "green" }
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "如果後面接好幾樣東西，看第一個名詞。a pen 是單數，所以用 is。",
+      "elements": [
+        { "id": "ex-list", "kind": "text", "content": "There is a pen and two books.", "row": 7, "col": 0, "size": "lg" },
+        { "id": "box-list", "kind": "box", "target": "ex-list", "label": "看第一個名詞：a pen → is", "color": "red" }
+      ]
+    }
+  ]
+}

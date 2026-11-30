@@ -1,0 +1,50 @@
+{
+  "question": "What is the Pythagorean theorem?",
+  "title": "The Pythagorean theorem",
+  "locale": "en",
+  "subject": "math",
+  "steps": [
+    {
+      "id": "s1",
+      "narration": "The Pythagorean theorem says a squared plus b squared equals c squared.",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "Pythagorean theorem", "row": 0, "size": "sm", "color": "blue" },
+        { "id": "formula", "kind": "math", "latex": "a^2 + b^2 = c^2", "row": 1, "size": "lg" }
+      ]
+    },
+    {
+      "id": "s2",
+      "narration": "It only works for right triangles. a and b are the two shorter sides, called legs. c is the hypotenuse, the longest side, opposite the right angle.",
+      "elements": [
+        { "id": "legs", "kind": "text", "content": "a, b = legs", "row": 1, "col": 2, "size": "sm" },
+        { "id": "hyp", "kind": "text", "content": "c = longest side", "row": 2, "col": 2, "size": "sm" },
+        { "id": "only-right", "kind": "underline", "target": "formula", "label": "right triangles only", "color": "green" }
+      ]
+    },
+    {
+      "id": "s3",
+      "narration": "Let's try it. The legs are 3 and 4. Put them into the formula.",
+      "elements": [
+        { "id": "example", "kind": "text", "content": "Example: a = 3, b = 4", "row": 4, "size": "sm", "color": "blue" },
+        { "id": "sub", "kind": "math", "latex": "3^2 + 4^2 = c^2", "row": 5 }
+      ]
+    },
+    {
+      "id": "s4",
+      "narration": "Square each leg: 9 plus 16 is 25, so c squared is 25.",
+      "elements": [
+        { "id": "squared", "kind": "math", "latex": "c^2 = 9 + 16 = 25", "row": 7 },
+        { "id": "arrow1", "kind": "arrow", "from": "sub", "to": "squared", "label": "square each leg" }
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "Take the square root of 25, and c equals 5.",
+      "elements": [
+        { "id": "answer", "kind": "math", "latex": "c = \\sqrt{25} = 5", "row": 9, "size": "lg" },
+        { "id": "arrow2", "kind": "arrow", "from": "squared", "to": "answer", "label": "square root" },
+        { "id": "answer-mark", "kind": "circle", "target": "answer", "label": "answer" }
+      ]
+    }
+  ]
+}

@@ -3,32 +3,44 @@
 ## 用途與對象
 - 作品集等級專案，要放履歷給面試官實際操作。
 - 使用者用中文或英文提問 → AI 產生「白板腳本」JSON → 前端在白板上逐步寫字、畫標註、配旁白講解。
-- 科目：數學／理科、英文（文法、單字、音標）。介面與講解皆支援中英雙語。
+- 科目：數學、英文（文法、單字、音標）。介面與講解皆支援中英雙語。
 
 ## 技術（已確認，不要更換）
 - 前端 `frontend/`：Vue 3 + TS + Vite、Naive UI、vue-i18n、KaTeX、rough.js、Vitest
-- 後端（第 2 階段）：Python FastAPI，Pydantic 驗證 AI 輸出；Claude API
+- 後端 `backend/`：Python 3.14 + FastAPI（uv 管理），Pydantic 驗證；Claude API（anthropic SDK）
 - 資料庫（第 4 階段）：PostgreSQL，存範例課程與分享連結
 
 ## 核心設計
 - AI 不給座標，只給 row/col 與標註目標 id；座標由 `frontend/src/whiteboard/layout.ts` 計算。
-- 腳本格式：`frontend/src/types/lesson.ts`；檢查規則：`frontend/src/whiteboard/validate.ts`（後端 Pydantic model 要與這兩者一致）。
+- 腳本格式在三處必須一致：`frontend/src/types/lesson.ts`、`backend/app/schemas/lesson.py`、檢查規則 `frontend/src/whiteboard/validate.ts` ↔ `backend/app/services/validation.py`（錯誤訊息文字也一致）。例外：步數、元素數、文字／標籤／id 長度上限只在後端檢查（針對 AI 輸出），是刻意的。
+- 待真金鑰驗證：refusal 時若內容不是合格 JSON，會先回 GENERATION_FAILED 而不是 UNSUPPORTED_QUESTION。
+- 後端兩種模式（`.env` 的 `GENERATOR_MODE`）：
+  - `demo`（預設）：回傳 `backend/app/demo_lessons/*.json`，不呼叫 AI、不花錢。
+  - `claude`：呼叫 Claude API，每次依 token 計費；預設模型 `claude-opus-5-5`、effort medium，可用 `.env` 改。
+- 後端檢查不過會把錯誤回饋給 AI 重試一次；前端拿到腳本後再用 `parseLesson` 做執行期檢查才播放。
 - KaTeX 用 v-html 渲染，`trust` 必須保持 false（latex 來自 AI，屬不可信輸入）。
 
 ## 分階段（做法：主對話直接寫，每階段完成派 reviewer）
 1. [x] 白板播放器（內建範例腳本）
-2. [ ] FastAPI 串接 AI 產生並驗證腳本
+2. [x] FastAPI 產生腳本（示範模式已驗證；Claude 模式已寫好，**使用者尚無 API 金鑰，未實際呼叫驗證**）
 3. [ ] 語音朗讀（Web Speech API）、點某一步追問
 4. [ ] 範例課程存 DB、IP 次數限制與每日上限、分享連結
-5. [ ] Docker Compose、CI、Swagger、README、ADR、部署
+5. [ ] Docker Compose、CI、README、ADR、部署
 
 ## 不做
 登入、付費、多人即時協作；使用者在白板上畫圖提問留到第二版。
 
-## 指令（在 frontend/ 下）
-- `npm run dev`、`npm test`、`npm run type-check`、`npm run lint`、`npm run build`
+## 花費規則
+- 實際呼叫 Claude API 會花錢：每次呼叫前先告知使用者並取得同意。自動測試一律用假的 client。
+
+## 指令
+- 前端（`frontend/`）：`npm run dev`、`npm test`、`npm run type-check`、`npm run lint`、`npm run build`
+- 後端（`backend/`）：`uv run uvicorn --factory app.main:create_app --port 8000`、`uv run pytest`、`uv run ruff check .`、`uv run ruff format .`
+- API 文件：後端啟動後開 http://localhost:8000/docs
+- 開發時 Vite 把 `/api` 轉到 127.0.0.1:8000
 
 ## 已知待辦
 - build 主 chunk 約 700 kB，之後做 code-split。
 - `npm audit`：開發相依有 5 個 moderate（glob、minimatch），只影響開發工具。
-- 接 AI 前：載入腳本時要先做 runtime 結構驗證，失敗就顯示錯誤、不播放。
+- Claude 模式第一次用真金鑰時要驗證：structured outputs 能否接受目前 schema（含選填欄位與 discriminated union）、`fallbacks="default"` 參數、產出版面品質。
+- 第 4 階段前 Claude 模式沒有次數限制，不可對外公開。

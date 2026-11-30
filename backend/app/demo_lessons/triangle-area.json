@@ -1,0 +1,49 @@
+{
+  "question": "三角形面積怎麼算？",
+  "title": "三角形面積",
+  "locale": "zh-TW",
+  "subject": "math",
+  "steps": [
+    {
+      "id": "s1",
+      "narration": "三角形的面積公式是：底乘以高，再除以 2。",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "三角形面積", "row": 0, "size": "sm", "color": "blue" },
+        { "id": "formula", "kind": "math", "latex": "A = \\frac{1}{2} \\times b \\times h", "row": 1, "size": "lg" }
+      ]
+    },
+    {
+      "id": "s2",
+      "narration": "b 是底邊的長度；h 是高，也就是從頂點垂直畫到底邊的距離，一定要是垂直的。",
+      "elements": [
+        { "id": "base", "kind": "text", "content": "b：底", "row": 3, "col": 0 },
+        { "id": "height", "kind": "text", "content": "h：高（要垂直）", "row": 3, "col": 1 },
+        { "id": "formula-mark", "kind": "underline", "target": "formula", "label": "記住這條公式", "color": "green" }
+      ]
+    },
+    {
+      "id": "s3",
+      "narration": "來算一題：底是 6，高是 4，代進公式。",
+      "elements": [
+        { "id": "example", "kind": "text", "content": "例：底 6、高 4", "row": 4, "size": "sm", "color": "blue" },
+        { "id": "sub", "kind": "math", "latex": "A = \\frac{1}{2} \\times 6 \\times 4", "row": 5 }
+      ]
+    },
+    {
+      "id": "s4",
+      "narration": "先算 6 乘 4 等於 24，再除以 2，得到 12。",
+      "elements": [
+        { "id": "result", "kind": "math", "latex": "A = 12", "row": 7, "size": "lg" },
+        { "id": "arrow1", "kind": "arrow", "from": "sub", "to": "result", "label": "24 ÷ 2" }
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "答案是 12。為什麼要除以 2？因為三角形剛好是同底同高長方形的一半。",
+      "elements": [
+        { "id": "answer", "kind": "circle", "target": "result", "label": "答案" },
+        { "id": "why", "kind": "text", "content": "三角形 = 長方形的一半", "row": 5, "col": 2, "size": "sm", "color": "green" }
+      ]
+    }
+  ]
+}
