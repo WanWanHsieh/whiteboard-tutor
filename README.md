@@ -4,6 +4,8 @@
 
 Ask a math or English question and watch an AI tutor explain it step by step on a hand-drawn whiteboard, with narration and per-step follow-up questions. UI and lessons are available in Traditional Chinese and English.
 
+![白板小老師：講解三角形面積的白板畫面](docs/screenshot.png)
+
 **線上展示：<https://whiteboard-tutor.onrender.com>**（示範模式；後端閒置後第一次提問需等約一分鐘喚醒）
 
 ## 功能

@@ -55,7 +55,6 @@
   - CI 的 action 版本（checkout@v4、setup-node@v4、setup-uv@v6）在 GitHub 實跑時確認有無淘汰警告。
   - nginx 尚未設定 CSP（Naive UI 會注入 inline style，需實測）；HSTS 在部署的 TLS 層加。
 - 第 4 階段做 IP 次數限制時：nginx 的 `$proxy_add_x_forwarded_for` 可被偽造，要改用 `$remote_addr`／X-Real-IP，並設定 uvicorn `--forwarded-allow-ips`。
-- README 還沒有截圖：要補一張播放中的白板畫面（放 `docs/screenshot.png` 並在 README 開頭引用）。
 - 6 個示範追問中，只有 2x+3、畢氏定理在瀏覽器看過版面，其餘只通過自動檢查。
 - 可評估改用 FastAPI 內建 `max_body_size` 取代自寫 middleware（未驗證其行為）。
 - `npm audit`：開發相依有 5 個 moderate（glob、minimatch），只影響開發工具。
