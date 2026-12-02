@@ -4,6 +4,8 @@
 
 Ask a math or English question and watch an AI tutor explain it step by step on a hand-drawn whiteboard, with narration and per-step follow-up questions. UI and lessons are available in Traditional Chinese and English.
 
+**線上展示：<https://whiteboard-tutor.onrender.com>**（示範模式；後端閒置後第一次提問需等約一分鐘喚醒）
+
 ## 功能
 
 - **白板講解**：逐步寫字（書寫動畫）、KaTeX 數學式、手繪風格的箭頭、圈、底線、框（rough.js）。

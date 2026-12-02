@@ -29,7 +29,7 @@
 2. [x] FastAPI 產生腳本（示範模式已驗證；Claude 模式已寫好，**使用者尚無 API 金鑰，未實際呼叫驗證**）
 3. [x] 語音朗讀（Web Speech API）、點某一步追問（示範模式已驗證；Claude 模式追問未實際呼叫）
 4. [ ] 範例課程存 DB、IP 次數限制與每日上限、分享連結
-5. [ ] Docker Compose、CI、README、ADR、部署（GitHub：WanWanHsieh/whiteboard-tutor，CI 已通過；部署用 Render 免費方案，`render.yaml` 已寫好，尚未在 Render 建立）
+5. [x] Docker Compose、CI、README、ADR、部署（GitHub：WanWanHsieh/whiteboard-tutor；Render 免費方案已上線：前端 https://whiteboard-tutor.onrender.com 、後端 https://whiteboard-tutor-api.onrender.com）
 
 ## 不做
 登入、付費、多人即時協作；使用者在白板上畫圖提問留到第二版。
@@ -61,3 +61,4 @@
 - `npm audit`：開發相依有 5 個 moderate（glob、minimatch），只影響開發工具。
 - Claude 模式第一次用真金鑰時要驗證：structured outputs 能否接受目前 schema（含選填欄位與 discriminated union）、`fallbacks="default"` 參數、產出版面品質。
 - 第 4 階段前 Claude 模式沒有次數限制，不可對外公開。
+- Render 免費後端與同 workspace 的 kline-lab（若為 Free）共用每月 750 小時；用完所有免費後端會停到下個月。
