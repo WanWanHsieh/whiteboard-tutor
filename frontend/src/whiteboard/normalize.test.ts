@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest'
+import { sampleLessons } from '@/data/lessons'
+import { normalizeQuestion } from './normalize'
+
+interface DemoFollowUpFile {
+  lesson_question: string
+  step_id: string
+}
+
+// 後端的示範追問：確認接在前端內建範例上的那幾題，問題與步驟都對得上
+const followUpFiles = import.meta.glob<DemoFollowUpFile>(
+  '../../../backend/app/demo_lessons/follow_ups/*.json',
+  { eager: true, import: 'default' },
+)
+
+describe('normalizeQuestion', () => {
+  it('ignores case, width, spacing and punctuation like the backend', () => {
+    expect(normalizeQuestion('三角形面積怎麼算？')).toBe(normalizeQuestion(' 三角形面積怎麼算 ? '))
+    expect(normalizeQuestion("What's the difference between A and AN?")).toBe(
+      'whatsthedifferencebetweenaandan',
+    )
+    expect(normalizeQuestion('怎麼解 ２x＋３＝11?')).toBe('怎麼解2x311')
+  })
+})
+
+describe('demo follow-ups for the built-in samples', () => {
+  const files = Object.values(followUpFiles)
+
+  it('loads the backend demo follow-ups', () => {
+    expect(files.length).toBeGreaterThan(0)
+  })
+
+  it.each(sampleLessons.map((lesson) => [lesson.id, lesson] as const))(
+    '%s has a follow-up on one of its steps',
+    (_id, lesson) => {
+      const matching = files.filter(
+        (file) => normalizeQuestion(file.lesson_question) === normalizeQuestion(lesson.question),
+      )
+      expect(matching.length).toBeGreaterThan(0)
+      const stepIds = lesson.steps.map((step) => step.id)
+      for (const file of matching) expect(stepIds).toContain(file.step_id)
+    },
+  )
+})

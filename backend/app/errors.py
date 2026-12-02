@@ -25,6 +25,11 @@ class AppError(Exception):
         self.status_code = status_code
 
 
+class InvalidRequestError(AppError):
+    def __init__(self, message: str) -> None:
+        super().__init__(ErrorCode.INVALID_REQUEST, message, 422)
+
+
 class UnsupportedQuestionError(AppError):
     def __init__(self, message: str = "Only math and English questions are supported.") -> None:
         super().__init__(ErrorCode.UNSUPPORTED_QUESTION, message, 422)

@@ -42,12 +42,17 @@ export function visibleElements(lesson: Lesson, stepIndex: number): VisibleEleme
   return result
 }
 
-/** 一步要停留多久：取「畫完所有元素」與「讀完旁白」較長者 */
-export function stepDurationMs(step: LessonStep, locale: LessonLocale): number {
+/** 畫完這一步所有元素、再稍微停一下所需的時間 */
+export function drawDurationMs(step: LessonStep): number {
   const drawing =
     step.elements.length === 0
       ? 0
       : (step.elements.length - 1) * ELEMENT_STAGGER_MS + ELEMENT_DRAW_MS
+  return drawing + 800
+}
+
+/** 沒有語音時一步要停留多久：取「畫完所有元素」與「讀完旁白」較長者 */
+export function stepDurationMs(step: LessonStep, locale: LessonLocale): number {
   const reading = step.narration.length * READING_MS_PER_CHAR[locale]
-  return Math.max(MIN_STEP_MS, drawing + 800, reading)
+  return Math.max(MIN_STEP_MS, drawDurationMs(step), reading)
 }

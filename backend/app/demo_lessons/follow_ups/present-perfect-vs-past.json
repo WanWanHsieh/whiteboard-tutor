@@ -1,0 +1,34 @@
+{
+  "lesson_question": "How do I use the present perfect?",
+  "step_id": "s1",
+  "question": "How is it different from the simple past?",
+  "title": "Present perfect vs. simple past",
+  "locale": "en",
+  "subject": "english",
+  "steps": [
+    {
+      "id": "f1",
+      "narration": "Use the simple past when you say a finished time, like in 2019 or yesterday.",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "Simple past vs. present perfect", "row": 0, "size": "sm", "color": "blue" },
+        { "id": "past", "kind": "text", "content": "I visited Paris in 2019.", "row": 1 },
+        { "id": "past-mark", "kind": "underline", "target": "past", "label": "finished time → simple past" }
+      ]
+    },
+    {
+      "id": "f2",
+      "narration": "Use the present perfect when there is no finished time, or when it still matters now.",
+      "elements": [
+        { "id": "perfect", "kind": "text", "content": "I have visited Paris.", "row": 3, "color": "green" },
+        { "id": "perfect-mark", "kind": "box", "target": "perfect", "label": "no time → present perfect", "color": "green" }
+      ]
+    },
+    {
+      "id": "f3",
+      "narration": "So don't put a finished time with the present perfect.",
+      "elements": [
+        { "id": "wrong", "kind": "text", "content": "✗ I have visited Paris in 2019.", "row": 5, "size": "sm", "color": "red" }
+      ]
+    }
+  ]
+}

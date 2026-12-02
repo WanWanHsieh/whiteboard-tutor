@@ -11,17 +11,15 @@ export const GENERATE_TIMEOUT_MS = 180_000
 export type GeneratorErrorCode = ApiErrorCode | 'TIMEOUT'
 
 /**
- * 向後端要一堂新課程。同時間只保留一個請求：再次送出會取消上一個；元件卸載時也會取消。
+ * 向後端要一份白板腳本的共用流程：同時間只保留一個請求，再次送出會取消上一個；
+ * 有逾時；元件卸載時也會取消。
  */
-export function useLessonGenerator(
-  generate: GenerateFn = generateLesson,
-  timeoutMs: number = GENERATE_TIMEOUT_MS,
-) {
+export function useLessonRequest(timeoutMs: number = GENERATE_TIMEOUT_MS) {
   const pending = shallowRef(false)
   const errorCode = shallowRef<GeneratorErrorCode | null>(null)
   let controller: AbortController | null = null
 
-  async function request(question: string, locale: LessonLocale): Promise<Lesson | null> {
+  async function run(task: (signal: AbortSignal) => Promise<Lesson>): Promise<Lesson | null> {
     controller?.abort()
     const current = new AbortController()
     controller = current
@@ -35,7 +33,7 @@ export function useLessonGenerator(
     }, timeoutMs)
 
     try {
-      return await generate(question, locale, current.signal)
+      return await task(current.signal)
     } catch (error) {
       if (timedOut) errorCode.value = 'TIMEOUT'
       else if (!current.signal.aborted) {
@@ -51,16 +49,36 @@ export function useLessonGenerator(
     }
   }
 
+  /** 取消進行中的請求（不顯示錯誤） */
+  function cancel() {
+    controller?.abort()
+  }
+
   function clearError() {
     errorCode.value = null
   }
 
-  onScopeDispose(() => controller?.abort())
+  onScopeDispose(cancel)
 
   return {
     pending: readonly(pending),
     errorCode: readonly(errorCode),
-    request,
+    run,
+    cancel,
     clearError,
   }
+}
+
+/** 依問題產生一堂新課程 */
+export function useLessonGenerator(
+  generate: GenerateFn = generateLesson,
+  timeoutMs: number = GENERATE_TIMEOUT_MS,
+) {
+  const { pending, errorCode, run, cancel, clearError } = useLessonRequest(timeoutMs)
+
+  function request(question: string, locale: LessonLocale): Promise<Lesson | null> {
+    return run((signal) => generate(question, locale, signal))
+  }
+
+  return { pending, errorCode, request, cancel, clearError }
 }

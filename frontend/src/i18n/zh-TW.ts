@@ -37,6 +37,22 @@ export default {
     preparing: '老師正在準備白板…',
     preparingHint: '完成後會自動開始講解',
   },
+  speech: {
+    label: '朗讀旁白',
+    rate: '語速',
+    rateOption: '{rate} 倍',
+  },
+  followUp: {
+    label: '追問',
+    askStep: '追問第 {step} 步',
+    placeholder: '這一步哪裡看不懂？',
+    submit: '送出追問',
+    cancel: '取消',
+    suggestions: '建議問題：',
+    demoHint: '示範模式只回答建議問題，不會呼叫 AI。',
+    demoOnly: '示範模式只能回答建議問題，請點選下方的問題。',
+    back: '回到原課程',
+  },
   errors: {
     title: '沒辦法產生講解',
     INVALID_REQUEST: '問題格式不正確，請確認後再送出。',

@@ -1,0 +1,29 @@
+{
+  "lesson_question": "What's the difference between a and an?",
+  "step_id": "s4",
+  "question": "Why is it an hour but a house?",
+  "title": "An hour, a house",
+  "locale": "en",
+  "subject": "english",
+  "steps": [
+    {
+      "id": "f1",
+      "narration": "In hour, the h is silent. The word starts with an ow sound, which is a vowel sound, so we say an hour.",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "Silent h or not?", "row": 0, "size": "sm", "color": "blue" },
+        { "id": "hour", "kind": "text", "content": "an hour", "row": 1, "col": 0, "size": "lg" },
+        { "id": "hour-ipa", "kind": "text", "content": "/ˈaʊ.ər/", "row": 1, "col": 1 },
+        { "id": "hour-mark", "kind": "circle", "target": "hour", "label": "h is silent", "color": "red" }
+      ]
+    },
+    {
+      "id": "f2",
+      "narration": "In house, you can hear the h. That is a consonant sound, so we say a house.",
+      "elements": [
+        { "id": "house", "kind": "text", "content": "a house", "row": 3, "col": 0, "size": "lg" },
+        { "id": "house-ipa", "kind": "text", "content": "/haʊs/", "row": 3, "col": 1 },
+        { "id": "house-mark", "kind": "underline", "target": "house", "label": "you hear the h", "color": "green" }
+      ]
+    }
+  ]
+}

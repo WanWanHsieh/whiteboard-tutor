@@ -7,13 +7,20 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api import lessons
+from app.api.lessons import MAX_BODY_BYTES, POST_PATHS
 from app.config import Settings, get_settings
 from app.errors import AppError, ErrorCode
 from app.logging_config import configure_logging
-from app.schemas.api import DemoQuestion
+from app.middleware import BodySizeLimitMiddleware
+from app.schemas.api import DemoFollowUp, DemoQuestion
 from app.services.generators.base import LessonGenerator
 from app.services.generators.claude import create_claude_generator
-from app.services.generators.demo import DEMO_DIR, DemoLessonGenerator, load_demo_lessons
+from app.services.generators.demo import (
+    DEMO_DIR,
+    DemoLessonGenerator,
+    load_demo_follow_ups,
+    load_demo_lessons,
+)
 from app.services.lesson_service import LessonService
 
 logger = logging.getLogger(__name__)
@@ -47,12 +54,19 @@ def create_app(settings: Settings | None = None, generator: LessonGenerator | No
     configure_logging(settings.log_level)
 
     demo_lessons = load_demo_lessons()
-    demo = DemoLessonGenerator(demo_lessons, delay_seconds=settings.demo_delay_seconds)
+    demo_follow_ups = load_demo_follow_ups()
+    demo = DemoLessonGenerator(demo_lessons, demo_follow_ups, delay_seconds=settings.demo_delay_seconds)
 
     app = FastAPI(
         title="Whiteboard Tutor API",
-        version="0.2.0",
+        version="0.3.0",
         description="依學生的問題產生白板講解腳本。示範模式不呼叫 AI；Claude 模式依 token 計費。",
+    )
+    # 必須在 FastAPI 讀取 body 之前檢查，dependency 做不到
+    app.add_middleware(
+        BodySizeLimitMiddleware,
+        paths=POST_PATHS,
+        max_bytes=MAX_BODY_BYTES,
     )
     app.state.lesson_service = LessonService(
         generator or _build_generator(settings, demo),
@@ -60,6 +74,10 @@ def create_app(settings: Settings | None = None, generator: LessonGenerator | No
     )
     app.state.demo_questions = [
         DemoQuestion(question=lesson.question, locale=lesson.locale) for lesson in demo_lessons
+    ]
+    app.state.demo_follow_ups = [
+        DemoFollowUp(lesson_question=f.lesson_question, step_id=f.step_id, question=f.question)
+        for f in demo_follow_ups
     ]
     logger.info("app_started", extra={"mode": app.state.lesson_service.mode})
 

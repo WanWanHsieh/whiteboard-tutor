@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mathLinearEquation } from '@/data/lessons/math-linear-equation'
 import { ApiError } from './http'
-import { fetchMeta, generateLesson } from './lessons'
+import { fetchMeta, generateLesson, requestFollowUp } from './lessons'
 
 function mockFetch(status: number, body: unknown) {
   const fn = vi.fn().mockResolvedValue(
@@ -62,6 +62,44 @@ describe('fetchMeta', () => {
     expect(await fetchMeta()).toEqual({
       mode: 'demo',
       demoQuestions: [{ question: 'a or an?', locale: 'en' }],
+      demoFollowUps: [],
+    })
+  })
+
+  it('maps demo follow-ups and drops invalid ones', async () => {
+    mockFetch(200, {
+      mode: 'claude',
+      demo_questions: [],
+      demo_follow_ups: [
+        { lesson_question: 'L', step_id: 's1', question: 'Why?' },
+        { step_id: 's2' },
+      ],
+    })
+    expect((await fetchMeta()).demoFollowUps).toEqual([
+      { lessonQuestion: 'L', stepId: 's1', question: 'Why?' },
+    ])
+  })
+})
+
+describe('requestFollowUp', () => {
+  it('posts the original lesson, step and question', async () => {
+    const fetchFn = mockFetch(200, { ...mathLinearEquation, id: 'followup-1' })
+    const lesson = await requestFollowUp(mathLinearEquation, 's2', 'Why?', 'zh-TW')
+    expect(lesson.id).toBe('followup-1')
+    const [url, init] = fetchFn.mock.calls[0] as [string, RequestInit]
+    expect(url).toBe('/api/lessons/follow-up')
+    expect(JSON.parse(init.body as string)).toEqual({
+      lesson: JSON.parse(JSON.stringify(mathLinearEquation)),
+      step_id: 's2',
+      question: 'Why?',
+      locale: 'zh-TW',
+    })
+  })
+
+  it('rejects malformed follow-up lessons', async () => {
+    mockFetch(200, { steps: [] })
+    await expect(requestFollowUp(mathLinearEquation, 's1', 'q', 'en')).rejects.toMatchObject({
+      code: 'BAD_RESPONSE',
     })
   })
 })

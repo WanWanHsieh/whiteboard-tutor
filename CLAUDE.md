@@ -15,15 +15,19 @@
 - 腳本格式在三處必須一致：`frontend/src/types/lesson.ts`、`backend/app/schemas/lesson.py`、檢查規則 `frontend/src/whiteboard/validate.ts` ↔ `backend/app/services/validation.py`（錯誤訊息文字也一致）。例外：步數、元素數、文字／標籤／id 長度上限只在後端檢查（針對 AI 輸出），是刻意的。
 - 待真金鑰驗證：refusal 時若內容不是合格 JSON，會先回 GENERATION_FAILED 而不是 UNSUPPORTED_QUESTION。
 - 後端兩種模式（`.env` 的 `GENERATOR_MODE`）：
-  - `demo`（預設）：回傳 `backend/app/demo_lessons/*.json`，不呼叫 AI、不花錢。
+  - `demo`（預設）：回傳 `backend/app/demo_lessons/*.json`，追問回傳 `demo_lessons/follow_ups/*.json`（以「原課程問題＋追問」正規化比對），不呼叫 AI、不花錢。
   - `claude`：呼叫 Claude API，每次依 token 計費；預設模型 `claude-opus-5-5`、effort medium，可用 `.env` 改。
 - 後端檢查不過會把錯誤回饋給 AI 重試一次；前端拿到腳本後再用 `parseLesson` 做執行期檢查才播放。
 - KaTeX 用 v-html 渲染，`trust` 必須保持 false（latex 來自 AI，屬不可信輸入）。
+- 追問（`POST /api/lessons/follow-up`）：前端送整份原課程＋step_id，後端回 1–4 步的新短白板；一次只追問一層。原課程屬不可信輸入，後端用 `validate_lesson`＋問題 300 字上限檢查。
+- POST 的 body 上限 64KB 由 `app/middleware.py`（純 ASGI）在 FastAPI 讀 body 前檢查；FastAPI dependency 做不到，不要改回 dependency。
+- 前端內建範例的追問寫在後端 `follow_ups/`，問題字串要與 `frontend/src/data/lessons` 一致（`normalize.test.ts` 會檢查）。
+- 語音朗讀：`useSpeech`（Web Speech API），預設關閉，設定存 localStorage；開啟時自動播放等「畫完＋念完」才前進。
 
 ## 分階段（做法：主對話直接寫，每階段完成派 reviewer）
 1. [x] 白板播放器（內建範例腳本）
 2. [x] FastAPI 產生腳本（示範模式已驗證；Claude 模式已寫好，**使用者尚無 API 金鑰，未實際呼叫驗證**）
-3. [ ] 語音朗讀（Web Speech API）、點某一步追問
+3. [x] 語音朗讀（Web Speech API）、點某一步追問（示範模式已驗證；Claude 模式追問未實際呼叫）
 4. [ ] 範例課程存 DB、IP 次數限制與每日上限、分享連結
 5. [ ] Docker Compose、CI、README、ADR、部署
 
@@ -40,7 +44,9 @@
 - 開發時 Vite 把 `/api` 轉到 127.0.0.1:8000
 
 ## 已知待辦
-- build 主 chunk 約 700 kB，之後做 code-split。
+- build 主 chunk 約 770 kB，之後做 code-split。
+- 6 個示範追問中，只有 2x+3、畢氏定理在瀏覽器看過版面，其餘只通過自動檢查。
+- 可評估改用 FastAPI 內建 `max_body_size` 取代自寫 middleware（未驗證其行為）。
 - `npm audit`：開發相依有 5 個 moderate（glob、minimatch），只影響開發工具。
 - Claude 模式第一次用真金鑰時要驗證：structured outputs 能否接受目前 schema（含選填欄位與 discriminated union）、`fallbacks="default"` 參數、產出版面品質。
 - 第 4 階段前 Claude 模式沒有次數限制，不可對外公開。

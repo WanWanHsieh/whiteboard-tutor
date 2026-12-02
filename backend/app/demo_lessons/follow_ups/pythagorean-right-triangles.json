@@ -1,0 +1,36 @@
+{
+  "lesson_question": "What is the Pythagorean theorem?",
+  "step_id": "s2",
+  "question": "Why does it only work for right triangles?",
+  "title": "Only for right triangles",
+  "locale": "en",
+  "subject": "math",
+  "steps": [
+    {
+      "id": "f1",
+      "narration": "The equation is only true when the angle opposite c is exactly 90 degrees.",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "Why only 90°?", "row": 0, "size": "sm", "color": "blue" },
+        { "id": "right", "kind": "text", "content": "Angle = 90°", "row": 1, "col": 0 },
+        { "id": "right-eq", "kind": "math", "latex": "a^2 + b^2 = c^2", "row": 1, "col": 1, "color": "green" }
+      ]
+    },
+    {
+      "id": "f2",
+      "narration": "If that angle is wider than 90 degrees, c gets longer, so a squared plus b squared is less than c squared.",
+      "elements": [
+        { "id": "wide", "kind": "text", "content": "Angle > 90°", "row": 2, "col": 0 },
+        { "id": "wide-eq", "kind": "math", "latex": "a^2 + b^2 < c^2", "row": 2, "col": 1 }
+      ]
+    },
+    {
+      "id": "f3",
+      "narration": "If it is narrower than 90 degrees, c gets shorter, so a squared plus b squared is more than c squared. Only 90 degrees makes them equal.",
+      "elements": [
+        { "id": "narrow", "kind": "text", "content": "Angle < 90°", "row": 3, "col": 0 },
+        { "id": "narrow-eq", "kind": "math", "latex": "a^2 + b^2 > c^2", "row": 3, "col": 1 },
+        { "id": "right-mark", "kind": "box", "target": "right-eq", "label": "only here they're equal", "color": "red" }
+      ]
+    }
+  ]
+}

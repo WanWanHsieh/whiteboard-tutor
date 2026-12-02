@@ -40,6 +40,22 @@ const en: typeof zhTW = {
     preparing: 'Getting the whiteboard ready…',
     preparingHint: 'The lesson starts on its own when it’s ready',
   },
+  speech: {
+    label: 'Read aloud',
+    rate: 'Speed',
+    rateOption: '{rate}x',
+  },
+  followUp: {
+    label: 'Ask',
+    askStep: 'Ask about step {step}',
+    placeholder: 'What about this step is unclear?',
+    submit: 'Ask',
+    cancel: 'Cancel',
+    suggestions: 'Suggested questions:',
+    demoHint: "Demo mode only answers the suggested questions and doesn't call the AI.",
+    demoOnly: 'Demo mode only answers the suggested questions. Pick one below.',
+    back: 'Back to the lesson',
+  },
   errors: {
     title: "Couldn't create the lesson",
     INVALID_REQUEST: 'That question looks invalid. Check it and try again.',

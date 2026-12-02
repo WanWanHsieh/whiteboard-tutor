@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from typing import Literal, Protocol
 
-from app.schemas.lesson import LessonLocale, LessonStep, LessonSubject
+from app.schemas.lesson import Lesson, LessonLocale, LessonStep, LessonSubject
 
 
 @dataclass(frozen=True)
@@ -12,6 +12,26 @@ class LessonDraft:
     subject: LessonSubject
     locale: LessonLocale
     steps: list[LessonStep]
+
+
+@dataclass(frozen=True)
+class RetryFeedback:
+    previous_output: str
+    errors: list[str]
+
+
+@dataclass(frozen=True)
+class FollowUpContext:
+    """追問：學生在原課程的某一步提出的問題。lesson 已通過檢查，step_index 一定有效。"""
+
+    lesson: Lesson
+    step_index: int
+    question: str
+    locale: LessonLocale
+
+    @property
+    def step(self) -> LessonStep:
+        return self.lesson.steps[self.step_index]
 
 
 class LessonGenerator(Protocol):
@@ -30,8 +50,8 @@ class LessonGenerator(Protocol):
         feedback: RetryFeedback | None = None,
     ) -> LessonDraft: ...
 
-
-@dataclass(frozen=True)
-class RetryFeedback:
-    previous_output: str
-    errors: list[str]
+    async def generate_follow_up(
+        self,
+        context: FollowUpContext,
+        feedback: RetryFeedback | None = None,
+    ) -> LessonDraft: ...

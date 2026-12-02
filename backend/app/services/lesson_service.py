@@ -1,22 +1,27 @@
 import asyncio
 import logging
+from collections.abc import Awaitable, Callable
 from typing import Literal
 from uuid import uuid4
 
-from app.errors import AIUnavailableError, GenerationFailedError
+from app.errors import AIUnavailableError, GenerationFailedError, InvalidRequestError
 from app.schemas.lesson import Lesson, LessonLocale
-from app.services.generators.base import LessonDraft, LessonGenerator, RetryFeedback
+from app.services.generators.base import FollowUpContext, LessonDraft, LessonGenerator, RetryFeedback
 from app.services.generators.claude import draft_to_json
 from app.services.validation import validate_lesson
 
 logger = logging.getLogger(__name__)
 
 MAX_ATTEMPTS = 2
+# 原課程的問題會放進提示詞；與 API 的問題長度上限一致
+MAX_QUESTION_LENGTH = 300
+
+Produce = Callable[[RetryFeedback | None], Awaitable[LessonDraft]]
 
 
-def _to_lesson(draft: LessonDraft, question: str) -> Lesson:
+def _to_lesson(draft: LessonDraft, question: str, id_prefix: str) -> Lesson:
     return Lesson(
-        id=f"lesson-{uuid4().hex}",
+        id=f"{id_prefix}-{uuid4().hex}",
         title=draft.title,
         locale=draft.locale,
         subject=draft.subject,
@@ -37,18 +42,42 @@ class LessonService:
         return self._generator.mode
 
     async def generate(self, question: str, locale: LessonLocale) -> Lesson:
+        return await self._run(
+            lambda feedback: self._generator.generate(question, locale, feedback),
+            question,
+            id_prefix="lesson",
+        )
+
+    async def generate_follow_up(
+        self, lesson: Lesson, step_id: str, question: str, locale: LessonLocale
+    ) -> Lesson:
+        # 原課程來自前端，屬於不可信輸入：先用與 AI 輸出相同的規則（含長度上限）檢查
+        if validate_lesson(lesson) or len(lesson.question) > MAX_QUESTION_LENGTH:
+            raise InvalidRequestError("The lesson is not a valid whiteboard script.")
+        step_index = next((i for i, step in enumerate(lesson.steps) if step.id == step_id), None)
+        if step_index is None:
+            raise InvalidRequestError("step_id is not a step of the lesson.")
+
+        context = FollowUpContext(lesson=lesson, step_index=step_index, question=question, locale=locale)
+        return await self._run(
+            lambda feedback: self._generator.generate_follow_up(context, feedback),
+            question,
+            id_prefix="followup",
+        )
+
+    async def _run(self, produce: Produce, question: str, id_prefix: str) -> Lesson:
         try:
             async with asyncio.timeout(self._deadline_seconds):
-                return await self._generate_with_retry(question, locale)
+                return await self._generate_with_retry(produce, question, id_prefix)
         except TimeoutError as exc:
             logger.warning("lesson_generation_timeout", extra={"deadline": self._deadline_seconds})
             raise AIUnavailableError("Generating the lesson took too long.") from exc
 
-    async def _generate_with_retry(self, question: str, locale: LessonLocale) -> Lesson:
+    async def _generate_with_retry(self, produce: Produce, question: str, id_prefix: str) -> Lesson:
         feedback: RetryFeedback | None = None
         for attempt in range(1, MAX_ATTEMPTS + 1):
-            draft = await self._generator.generate(question, locale, feedback)
-            lesson = _to_lesson(draft, question)
+            draft = await produce(feedback)
+            lesson = _to_lesson(draft, question, id_prefix)
             errors = validate_lesson(lesson)
             if not errors:
                 return lesson

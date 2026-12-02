@@ -1,0 +1,27 @@
+{
+  "lesson_question": "there is 和 there are 怎麼分？",
+  "step_id": "s5",
+  "question": "如果第一個名詞是複數呢？",
+  "title": "第一個名詞是複數",
+  "locale": "zh-TW",
+  "subject": "english",
+  "steps": [
+    {
+      "id": "f1",
+      "narration": "第一個名詞是 two pens，是複數，所以用 are。",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "看第一個名詞", "row": 0, "size": "sm", "color": "blue" },
+        { "id": "plural", "kind": "text", "content": "There are two pens and a book.", "row": 1 },
+        { "id": "plural-mark", "kind": "underline", "target": "plural", "label": "two pens 是複數 → are", "color": "red" }
+      ]
+    },
+    {
+      "id": "f2",
+      "narration": "反過來，第一個是 a book，是單數，就用 is。後面的名詞不影響。",
+      "elements": [
+        { "id": "single", "kind": "text", "content": "There is a book and two pens.", "row": 3 },
+        { "id": "single-mark", "kind": "underline", "target": "single", "label": "a book 是單數 → is", "color": "green" }
+      ]
+    }
+  ]
+}

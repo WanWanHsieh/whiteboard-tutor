@@ -1,0 +1,35 @@
+{
+  "lesson_question": "怎麼解 2x + 3 = 11？",
+  "step_id": "s2",
+  "question": "為什麼兩邊要同時減 3？",
+  "title": "等號就像天平",
+  "locale": "zh-TW",
+  "subject": "math",
+  "steps": [
+    {
+      "id": "f1",
+      "narration": "等號就像一座天平，左邊和右邊一樣重。",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "等號像天平", "row": 0, "size": "sm", "color": "blue" },
+        { "id": "eq", "kind": "math", "latex": "2x + 3 = 11", "row": 1, "size": "lg" },
+        { "id": "eq-mark", "kind": "underline", "target": "eq", "label": "左右一樣重" }
+      ]
+    },
+    {
+      "id": "f2",
+      "narration": "如果只有一邊減 3，天平就歪了。兩邊一起減 3，天平還是平的。",
+      "elements": [
+        { "id": "both", "kind": "math", "latex": "2x + 3 - 3 = 11 - 3", "row": 3 },
+        { "id": "both-mark", "kind": "box", "target": "both", "color": "green" }
+      ]
+    },
+    {
+      "id": "f3",
+      "narration": "而且左邊的加 3 和減 3 抵消，只剩下 2x，離答案又近了一步。",
+      "elements": [
+        { "id": "left", "kind": "math", "latex": "2x = 8", "row": 5, "color": "red" },
+        { "id": "step", "kind": "arrow", "from": "both", "to": "left", "label": "+3 和 -3 抵消" }
+      ]
+    }
+  ]
+}

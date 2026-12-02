@@ -1,0 +1,37 @@
+{
+  "lesson_question": "三角形面積怎麼算？",
+  "step_id": "s1",
+  "question": "為什麼要除以 2？",
+  "title": "為什麼要除以 2",
+  "locale": "zh-TW",
+  "subject": "math",
+  "steps": [
+    {
+      "id": "f1",
+      "narration": "把兩個一模一樣的三角形拼在一起，會剛好拼成一個平行四邊形。",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "為什麼要除以 2？", "row": 0, "size": "sm", "color": "blue" },
+        { "id": "two", "kind": "text", "content": "兩個相同三角形", "row": 1 },
+        { "id": "para", "kind": "text", "content": "＝ 一個平行四邊形", "row": 3 },
+        { "id": "join", "kind": "arrow", "from": "two", "to": "para", "label": "拼起來" }
+      ]
+    },
+    {
+      "id": "f2",
+      "narration": "平行四邊形的面積是底乘以高。",
+      "elements": [
+        { "id": "para-label", "kind": "text", "content": "平行四邊形", "row": 5, "col": 0 },
+        { "id": "para-area", "kind": "math", "latex": "b \\times h", "row": 5, "col": 1 }
+      ]
+    },
+    {
+      "id": "f3",
+      "narration": "三角形只占其中一半，所以底乘以高之後，還要再除以 2。",
+      "elements": [
+        { "id": "tri-label", "kind": "text", "content": "三角形＝一半", "row": 6, "col": 0 },
+        { "id": "tri-area", "kind": "math", "latex": "\\frac{1}{2} \\times b \\times h", "row": 6, "col": 1, "color": "red" },
+        { "id": "tri-box", "kind": "box", "target": "tri-area", "label": "所以要除以 2", "color": "red" }
+      ]
+    }
+  ]
+}
