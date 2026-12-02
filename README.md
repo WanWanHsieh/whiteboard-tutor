@@ -90,6 +90,22 @@ API 文件：後端啟動後開 <http://localhost:8000/docs>。
 
 > 目前沒有次數限制，**公開部署請維持示範模式**（見 [ADR 0002](docs/adr/0002-demo-mode-by-default.md)）。
 
+## 部署（Render 免費方案）
+
+`render.yaml` 是 Render Blueprint，會建立兩個服務：
+
+| 服務 | 類型 | 內容 |
+|------|------|------|
+| `whiteboard-tutor-api` | Docker 網頁服務（free） | `backend/Dockerfile`，`GENERATOR_MODE=demo` |
+| `whiteboard-tutor` | 靜態網站 | `frontend` 執行 `npm ci && npm run build`，把 `/api/*` 轉給後端 |
+
+步驟：在 Render 後台選 **New → Blueprint**，連結這個 GitHub repo，確認兩個服務後建立。CI 通過後才會自動重新部署（`autoDeployTrigger: checksPass`）。
+
+注意：
+- 免費的後端閒置一段時間會休眠，下一次請求要等它喚醒（約一分鐘）；前端與內建範例課程不受影響。
+- 後端網址若不是 `https://whiteboard-tutor-api.onrender.com`，要改 `render.yaml` 裡 `/api/*` 的轉址目的地。
+- 公開網站請維持示範模式。
+
 ## 專案結構
 
 ```

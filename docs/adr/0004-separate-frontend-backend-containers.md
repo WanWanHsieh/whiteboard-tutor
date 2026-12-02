@@ -9,6 +9,7 @@
 
 - 好處：做法接近一般公司的系統；部署時前端也可以改放到專門放網頁的免費服務，只剩後端需要找地方執行。
 - 代價：部署要設定兩個地方，比只有一個服務稍微麻煩。
+- 實際上線（Render 免費方案）時，前端放在免費的靜態網站服務，後端是一個會在閒置時休眠的免費服務；本機則用兩個容器一起執行。
 - 目前（第 4 階段之前）網站不需要資料庫，也不會儲存使用者資料，所以不需要另外準備儲存空間。
 
 以下是完整技術內容，供工程團隊實作參考。
@@ -32,7 +33,19 @@
   - 多階段建置：用 `uv sync --frozen --no-dev` 依 `uv.lock` 安裝正式相依，執行階段只複製 `.venv` 與 `app/`，不含 uv、測試與 `.env`。
   - 以非 root 使用者執行；`HEALTHCHECK` 打 `/api/health`；`frontend` 等 backend healthy 才啟動。
   - 不對外開 port，只在 compose 內部網路提供服務。
-- 設定一律用環境變數傳入，`GENERATOR_MODE` 預設 `demo`，金鑰不寫進映像檔。
+- 設定一律用環境變數傳入，`GENERATOR_MODE` 預設 `demo`，金鑰不寫進映像檔。後端監聽 `PORT`（沒有時 8000），以配合部署平台。
+
+### 部署：Render（2026-12-02 補充）
+
+- `render.yaml`（Blueprint）建立兩個服務：
+  - `whiteboard-tutor-api`：`runtime: docker`、`plan: free`、`rootDir: backend`、`healthCheckPath: /api/health`。
+  - `whiteboard-tutor`：`runtime: static`，`npm ci && npm run build` 後發布 `dist`；`/api/*` 以 rewrite 轉到後端的公開網址，其餘路徑 rewrite 到 `/index.html`；安全標頭與 `/assets/*` 快取改由 Render 的 `headers` 設定。
+- 上線時不使用 `frontend/Dockerfile` 的 nginx：Render 的靜態網站免費，且 Render 的 rewrite 不支援內部位址，nginx 容器只會多一個要付費或休眠的服務。nginx 容器保留給本機 `docker compose` 與自行架設。
+- 影響：
+  - 上線環境沒有 nginx 的 64KB 上限，改由後端 `BodySizeLimitMiddleware` 單獨把關；後端網址寫死在 `render.yaml`，服務改名時要同步修改。
+  - 免費後端休眠後喚醒約需一分鐘；Render rewrite 代理的逾時上限未查證，喚醒期間的第一次請求可能回 5xx，前端會顯示錯誤，再試一次即可。
+  - 第 4 階段做 IP 次數限制時：後端看到的來源是 Render 的代理，uvicorn 預設只信任 127.0.0.1 的轉送標頭，需設定 `--forwarded-allow-ips` 並確認 Render 傳入的真實 IP 標頭。
+- 選擇理由與其他平台比較：Render 前後端都可免費；Fly.io、Cloud Run 需綁卡，Railway 無長期免費方案，Koyeb 免費只能放一個服務（價格資訊多來自第三方整理，未全部對官方頁面查證）。
 
 ## 結果
 

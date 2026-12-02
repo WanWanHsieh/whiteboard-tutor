@@ -29,7 +29,7 @@
 2. [x] FastAPI 產生腳本（示範模式已驗證；Claude 模式已寫好，**使用者尚無 API 金鑰，未實際呼叫驗證**）
 3. [x] 語音朗讀（Web Speech API）、點某一步追問（示範模式已驗證；Claude 模式追問未實際呼叫）
 4. [ ] 範例課程存 DB、IP 次數限制與每日上限、分享連結
-5. [ ] Docker Compose、CI、README、ADR、部署（Docker／CI／README／ADR 已完成並本機驗證；尚未建 GitHub repo、尚未部署）
+5. [ ] Docker Compose、CI、README、ADR、部署（GitHub：WanWanHsieh/whiteboard-tutor，CI 已通過；部署用 Render 免費方案，`render.yaml` 已寫好，尚未在 Render 建立）
 
 ## 不做
 登入、付費、多人即時協作；使用者在白板上畫圖提問留到第二版。
@@ -41,6 +41,8 @@
 - 前端（`frontend/`）：`npm run dev`、`npm test`、`npm run type-check`、`npm run lint`、`npm run build`
 - 後端（`backend/`）：`uv run uvicorn --factory app.main:create_app --port 8000`、`uv run pytest`、`uv run ruff check .`、`uv run ruff format .`
 - 整站（Docker）：`docker compose up --build` → http://localhost:8080；本機 8080 被別的程式占用時用 `PORT=8090 docker compose up --build`。
+- 部署：`render.yaml`（Render Blueprint）。前端是 Render 靜態網站（不用 nginx 容器），`/api/*` rewrite 到後端公開網址；後端 Docker 監聽 `PORT`。
+- commit 一律用本 repo 的 git config 信箱（已設在 `.git/config`），不可用公司信箱。
 - 容器結構：前後端分開（ADR 0004）。frontend＝nginx（靜態檔＋`/api` 反向代理到 `backend:8000`），backend 不對外開 port。
 - CI：`.github/workflows/ci.yml`（GitHub Actions），lint、format:check、type-check、測試、build、ruff、pytest、docker compose build。
 - API 文件：後端啟動後開 http://localhost:8000/docs

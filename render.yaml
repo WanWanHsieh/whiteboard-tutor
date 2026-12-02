@@ -1,0 +1,57 @@
+# Render Blueprint：前端靜態網站 + 後端 Docker 網頁服務（都用免費方案）
+# 在 Render 後台選 New → Blueprint，連結這個 GitHub repo 即可建立。
+# 公開網站一律維持示範模式（見 docs/adr/0002-demo-mode-by-default.md）。
+services:
+  # ---------- 後端：FastAPI（backend/Dockerfile） ----------
+  - type: web
+    name: whiteboard-tutor-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: GENERATOR_MODE
+        value: demo
+      - key: LOG_LEVEL
+        value: INFO
+
+  # ---------- 前端：Vite 建置的靜態網站 ----------
+  - type: web
+    name: whiteboard-tutor
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+    routes:
+      # 前端以相對路徑呼叫 /api，轉給後端（後端網址建立後若不同，要改這裡）
+      - type: rewrite
+        source: /api/*
+        destination: https://whiteboard-tutor-api.onrender.com/api/*
+      # 單頁應用：其他路徑都交給 index.html
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      # index.html 每次重新驗證，部署新版後才不會拿到舊的頁面
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
