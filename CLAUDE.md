@@ -29,7 +29,7 @@
 2. [x] FastAPI 產生腳本（示範模式已驗證；Claude 模式已寫好，**使用者尚無 API 金鑰，未實際呼叫驗證**）
 3. [x] 語音朗讀（Web Speech API）、點某一步追問（示範模式已驗證；Claude 模式追問未實際呼叫）
 4. [ ] 範例課程存 DB、IP 次數限制與每日上限、分享連結
-5. [ ] Docker Compose、CI、README、ADR、部署
+5. [ ] Docker Compose、CI、README、ADR、部署（Docker／CI／README／ADR 已完成並本機驗證；尚未建 GitHub repo、尚未部署）
 
 ## 不做
 登入、付費、多人即時協作；使用者在白板上畫圖提問留到第二版。
@@ -40,11 +40,20 @@
 ## 指令
 - 前端（`frontend/`）：`npm run dev`、`npm test`、`npm run type-check`、`npm run lint`、`npm run build`
 - 後端（`backend/`）：`uv run uvicorn --factory app.main:create_app --port 8000`、`uv run pytest`、`uv run ruff check .`、`uv run ruff format .`
+- 整站（Docker）：`docker compose up --build` → http://localhost:8080；本機 8080 被別的程式占用時用 `PORT=8090 docker compose up --build`。
+- 容器結構：前後端分開（ADR 0004）。frontend＝nginx（靜態檔＋`/api` 反向代理到 `backend:8000`），backend 不對外開 port。
+- CI：`.github/workflows/ci.yml`（GitHub Actions），lint、format:check、type-check、測試、build、ruff、pytest、docker compose build。
 - API 文件：後端啟動後開 http://localhost:8000/docs
 - 開發時 Vite 把 `/api` 轉到 127.0.0.1:8000
 
 ## 已知待辦
 - build 主 chunk 約 770 kB，之後做 code-split。
+- 第 5 階段審核留下的建議（部署前處理）：
+  - `nginx:1.27-alpine` 可能已停止維護，換成目前的 stable 版（需下載映像，先問使用者）。
+  - CI 的 action 版本（checkout@v4、setup-node@v4、setup-uv@v6）在 GitHub 實跑時確認有無淘汰警告。
+  - nginx 尚未設定 CSP（Naive UI 會注入 inline style，需實測）；HSTS 在部署的 TLS 層加。
+- 第 4 階段做 IP 次數限制時：nginx 的 `$proxy_add_x_forwarded_for` 可被偽造，要改用 `$remote_addr`／X-Real-IP，並設定 uvicorn `--forwarded-allow-ips`。
+- README 還沒有截圖：要補一張播放中的白板畫面（放 `docs/screenshot.png` 並在 README 開頭引用）。
 - 6 個示範追問中，只有 2x+3、畢氏定理在瀏覽器看過版面，其餘只通過自動檢查。
 - 可評估改用 FastAPI 內建 `max_body_size` 取代自寫 middleware（未驗證其行為）。
 - `npm audit`：開發相依有 5 個 moderate（glob、minimatch），只影響開發工具。

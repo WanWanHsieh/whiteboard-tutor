@@ -1,0 +1,10 @@
+# 機密：docker compose 會讀根目錄的 .env，金鑰放這裡，不可進 git
+.env
+.env.*
+!.env.example
+
+# 編輯器與系統檔
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

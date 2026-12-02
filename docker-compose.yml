@@ -1,0 +1,22 @@
+# 一行啟動整個網站：docker compose up --build，然後開 http://localhost:8080
+# 預設示範模式（不呼叫 AI、不花錢）。要用 Claude 模式，請見 README。
+services:
+  backend:
+    build: ./backend
+    environment:
+      GENERATOR_MODE: ${GENERATOR_MODE:-demo}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-opus-5-5}
+      CLAUDE_EFFORT: ${CLAUDE_EFFORT:-medium}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    restart: unless-stopped
+    # 不對外開放 port：只讓 frontend 容器透過內部網路存取
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "${PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
