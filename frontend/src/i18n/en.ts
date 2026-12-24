@@ -68,6 +68,7 @@ const en: typeof zhTW = {
     NETWORK_ERROR: "Can't reach the server. Make sure the backend is running.",
     TIMEOUT: 'This is taking too long. Try again in a moment.',
     NOT_FOUND: "That feature isn't available.",
+    RATE_LIMITED: "You've reached the question limit. Try again later or tomorrow.",
     BAD_RESPONSE: 'The lesson came back in the wrong format. Try again.',
   },
 }

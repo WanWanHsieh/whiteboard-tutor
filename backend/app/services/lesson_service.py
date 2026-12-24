@@ -8,6 +8,7 @@ from app.errors import AIUnavailableError, GenerationFailedError, InvalidRequest
 from app.schemas.lesson import Lesson, LessonLocale
 from app.services.generators.base import FollowUpContext, LessonDraft, LessonGenerator, RetryFeedback
 from app.services.generators.claude import draft_to_json
+from app.services.rate_limit import RateLimiter
 from app.services.validation import validate_lesson
 
 logger = logging.getLogger(__name__)
@@ -33,15 +34,27 @@ def _to_lesson(draft: LessonDraft, question: str, id_prefix: str) -> Lesson:
 class LessonService:
     """產生課程：呼叫產生器 → 檢查腳本 → 不合格時把錯誤回饋給產生器重試一次。"""
 
-    def __init__(self, generator: LessonGenerator, deadline_seconds: float | None = None) -> None:
+    def __init__(
+        self,
+        generator: LessonGenerator,
+        deadline_seconds: float | None = None,
+        rate_limiter: RateLimiter | None = None,
+    ) -> None:
         self._generator = generator
+        self._rate_limiter = rate_limiter
         self._deadline_seconds = deadline_seconds
 
     @property
     def mode(self) -> Literal["demo", "claude"]:
         return self._generator.mode
 
-    async def generate(self, question: str, locale: LessonLocale) -> Lesson:
+    def _charge(self, client_key: str) -> None:
+        """呼叫產生器前扣額度。示範模式不花錢，不限次數。"""
+        if self._rate_limiter and self.mode == "claude":
+            self._rate_limiter.acquire(client_key)
+
+    async def generate(self, question: str, locale: LessonLocale, client_key: str = "unknown") -> Lesson:
+        self._charge(client_key)
         return await self._run(
             lambda feedback: self._generator.generate(question, locale, feedback),
             question,
@@ -49,7 +62,12 @@ class LessonService:
         )
 
     async def generate_follow_up(
-        self, lesson: Lesson, step_id: str, question: str, locale: LessonLocale
+        self,
+        lesson: Lesson,
+        step_id: str,
+        question: str,
+        locale: LessonLocale,
+        client_key: str = "unknown",
     ) -> Lesson:
         # 原課程來自前端，屬於不可信輸入：先用與 AI 輸出相同的規則（含長度上限）檢查
         if validate_lesson(lesson) or len(lesson.question) > MAX_QUESTION_LENGTH:
@@ -59,6 +77,8 @@ class LessonService:
             raise InvalidRequestError("step_id is not a step of the lesson.")
 
         context = FollowUpContext(lesson=lesson, step_index=step_index, question=question, locale=locale)
+        # 不合法的追問在上面就擋掉（沒花錢，不扣額度）
+        self._charge(client_key)
         return await self._run(
             lambda feedback: self._generator.generate_follow_up(context, feedback),
             question,

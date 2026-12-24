@@ -8,6 +8,7 @@ export type ApiErrorCode =
   | 'AI_UNAVAILABLE'
   | 'NOT_CONFIGURED'
   | 'INTERNAL_ERROR'
+  | 'RATE_LIMITED'
   | 'NETWORK_ERROR'
   | 'BAD_RESPONSE'
 
@@ -20,6 +21,7 @@ const KNOWN_CODES: readonly ApiErrorCode[] = [
   'AI_UNAVAILABLE',
   'NOT_CONFIGURED',
   'INTERNAL_ERROR',
+  'RATE_LIMITED',
 ]
 
 export class ApiError extends Error {

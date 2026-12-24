@@ -65,6 +65,7 @@ export default {
     NETWORK_ERROR: '連不上伺服器，請確認後端已啟動。',
     TIMEOUT: '等太久了，請稍後再試一次。',
     NOT_FOUND: '找不到這個功能。',
+    RATE_LIMITED: '提問次數已達上限，請稍後或明天再試。',
     BAD_RESPONSE: '收到的白板腳本格式不正確，請再試一次。',
   },
 }

@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # 固定讀 backend/.env，不受啟動時所在目錄影響
@@ -27,6 +27,15 @@ class Settings(BaseSettings):
 
     # 示範模式模擬產生時間，讓載入畫面看得到（測試設為 0）
     demo_delay_seconds: float = 1.2
+
+    # 次數限制只套用在 Claude 模式（會花錢）；計數在記憶體，重啟歸零
+    rate_limit_per_ip: int = Field(default=5, ge=1)
+    rate_limit_window_seconds: int = Field(default=600, ge=1, le=86400)
+    # 全站每日（台北時間）產生請求上限；0 表示全部停用
+    daily_generation_limit: int = Field(default=50, ge=0)
+    rate_limit_max_clients: int = Field(default=10000, ge=1)
+    # 後端前面有幾層可信任代理（會在 X-Forwarded-For 右邊附加來源 IP）；0 表示不看這個標頭
+    trusted_proxy_hops: int = Field(default=0, ge=0, le=10)
 
     log_level: str = "INFO"
 

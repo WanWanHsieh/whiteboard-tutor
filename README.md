@@ -94,7 +94,24 @@ API 文件：後端啟動後開 <http://localhost:8000/docs>。
    Docker：把根目錄的 `.env.example` 複製成 `.env`（已被 git 忽略），設定同樣兩個變數後執行 `docker compose up --build`。不要把金鑰直接寫在指令列上，以免留在 shell 歷史紀錄。
 3. 模型與思考強度可用 `CLAUDE_MODEL`、`CLAUDE_EFFORT` 調整。
 
-> 目前沒有次數限制，**公開部署請維持示範模式**（見 [ADR 0002](docs/adr/0002-demo-mode-by-default.md)）。
+### 次數限制
+
+只套用在 Claude 模式的產生與追問；示範模式不花錢，不限次數。超過時回 429（`RATE_LIMITED`）並附 `Retry-After`。
+
+| 環境變數 | 預設 | 說明 |
+|---|---|---|
+| `RATE_LIMIT_PER_IP` | 5 | 每個訪客 IP 在時間窗內的次數 |
+| `RATE_LIMIT_WINDOW_SECONDS` | 600 | 時間窗（秒） |
+| `DAILY_GENERATION_LIMIT` | 50 | 全站每日次數（台北時間換日），0 表示不允許任何產生請求 |
+| `RATE_LIMIT_MAX_CLIENTS` | 10000 | 同時追蹤的訪客數上限，滿了暫時拒絕新訪客 |
+| `TRUSTED_PROXY_HOPS` | 0 | 可信任代理層數；0 表示不看 `X-Forwarded-For` |
+
+- 產生失敗也算一次。一次請求最壞呼叫 Claude API 4 次，所以每日 50 次最多約 200 次呼叫。
+- 計數在記憶體：**重啟、重新部署或免費方案休眠後歸零**，多個程序各算各的。它不是花費的硬上限。
+- `TRUSTED_PROXY_HOPS=0` 時，經過代理的訪客會共用同一份額度。Render 上的實際代理層數**尚未驗證**，驗證前不要調高。
+- Docker Compose：`docker-compose.yml` 目前沒有傳入這些變數，容器使用預設值。
+
+> **公開部署目前仍維持示範模式**（見 [ADR 0002](docs/adr/0002-demo-mode-by-default.md)、[ADR 0005](docs/adr/0005-in-memory-rate-limit.md)）。
 
 ## 部署（Render 免費方案）
 
@@ -127,3 +144,4 @@ docs/adr/   架構決策紀錄
 - [0002 預設使用示範模式](docs/adr/0002-demo-mode-by-default.md)
 - [0003 用 ASGI middleware 限制請求大小](docs/adr/0003-asgi-body-size-limit.md)
 - [0004 前端與後端分成兩個容器](docs/adr/0004-separate-frontend-backend-containers.md)
+- [0005 用記憶體內計數限制次數](docs/adr/0005-in-memory-rate-limit.md)

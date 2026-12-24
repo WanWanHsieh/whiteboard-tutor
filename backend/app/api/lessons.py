@@ -2,6 +2,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Request
 
+from app.api.client_ip import client_key
 from app.schemas.api import (
     DemoFollowUp,
     DemoQuestion,
@@ -33,10 +34,15 @@ def get_demo_follow_ups(request: Request) -> list[DemoFollowUp]:
     return request.app.state.demo_follow_ups
 
 
+def get_client_key(request: Request) -> str:
+    return client_key(request, request.app.state.trusted_proxy_hops)
+
+
 ERROR_RESPONSES: dict[int | str, dict[str, object]] = {
     422: {"model": ErrorResponse, "description": "輸入不合法、問題不支援，或示範模式沒有這題"},
     502: {"model": ErrorResponse, "description": "AI 產生的腳本無法通過檢查"},
     503: {"model": ErrorResponse, "description": "AI 服務暫時無法使用或尚未設定金鑰"},
+    429: {"model": ErrorResponse, "description": "Claude 模式超過次數限制，Retry-After 為建議等待秒數"},
 }
 
 
@@ -59,8 +65,9 @@ async def get_meta(
 async def generate_lesson(
     body: GenerateLessonRequest,
     service: Annotated[LessonService, Depends(get_lesson_service)],
+    visitor: Annotated[str, Depends(get_client_key)],
 ) -> Lesson:
-    return await service.generate(body.question, body.locale)
+    return await service.generate(body.question, body.locale, visitor)
 
 
 @router.post(
@@ -73,5 +80,6 @@ async def generate_lesson(
 async def follow_up(
     body: FollowUpRequest,
     service: Annotated[LessonService, Depends(get_lesson_service)],
+    visitor: Annotated[str, Depends(get_client_key)],
 ) -> Lesson:
-    return await service.generate_follow_up(body.lesson, body.step_id, body.question, body.locale)
+    return await service.generate_follow_up(body.lesson, body.step_id, body.question, body.locale, visitor)
