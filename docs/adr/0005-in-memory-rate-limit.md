@@ -33,4 +33,4 @@
 - Render 上的實際代理層數**尚未驗證**。切到 Claude 模式前要先實測 `X-Forwarded-For` 的內容，再設定 `TRUSTED_PROXY_HOPS`。設太大會讓訪客能偽造 IP；維持 0 則訪客共用額度。
 - 後端網址是公開的，訪客可以不經過前端 rewrite 直接呼叫，兩條路徑的代理層數可能不同。層數只依 rewrite 路徑設定時，直連的訪客就能偽造 IP 繞過個別限制（每日上限仍有效）。切到 Claude 模式前，兩條路徑都要實測，或先阻擋直連。
 - 不要把 uvicorn 的 `FORWARDED_ALLOW_IPS` 設成 `*`：`TRUSTED_PROXY_HOPS=0` 時，連線來源會變成訪客可偽造的值。
-- Docker Compose 的 nginx 會附加來源 IP，正確值是 1；`docker-compose.yml` 尚未傳入這些變數。
+- Docker Compose 的 nginx 會附加來源 IP，正確值是 1，`docker-compose.yml` 已設為預設。

@@ -8,6 +8,13 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-opus-5-5}
       CLAUDE_EFFORT: ${CLAUDE_EFFORT:-medium}
+      # 次數限制，只套用在 Claude 模式
+      RATE_LIMIT_PER_IP: ${RATE_LIMIT_PER_IP:-5}
+      RATE_LIMIT_WINDOW_SECONDS: ${RATE_LIMIT_WINDOW_SECONDS:-600}
+      DAILY_GENERATION_LIMIT: ${DAILY_GENERATION_LIMIT:-50}
+      RATE_LIMIT_MAX_CLIENTS: ${RATE_LIMIT_MAX_CLIENTS:-10000}
+      # 後端前面只有 frontend 容器的 nginx 一層
+      TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-1}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
     restart: unless-stopped
     # 不對外開放 port：只讓 frontend 容器透過內部網路存取

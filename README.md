@@ -109,7 +109,7 @@ API 文件：後端啟動後開 <http://localhost:8000/docs>。
 - 產生失敗也算一次。一次請求最壞呼叫 Claude API 4 次，所以每日 50 次最多約 200 次呼叫。
 - 計數在記憶體：**重啟、重新部署或免費方案休眠後歸零**，多個程序各算各的。它不是花費的硬上限。
 - `TRUSTED_PROXY_HOPS=0` 時，經過代理的訪客會共用同一份額度。Render 上的實際代理層數**尚未驗證**，驗證前不要調高。
-- Docker Compose：`docker-compose.yml` 目前沒有傳入這些變數，容器使用預設值。
+- Docker Compose：在根目錄 `.env` 設定即可；`TRUSTED_PROXY_HOPS` 預設為 1（前面只有 nginx 一層）。
 
 > **公開部署目前仍維持示範模式**（見 [ADR 0002](docs/adr/0002-demo-mode-by-default.md)、[ADR 0005](docs/adr/0005-in-memory-rate-limit.md)）。
 

@@ -28,7 +28,7 @@
 1. [x] 白板播放器（內建範例腳本）
 2. [x] FastAPI 產生腳本（示範模式已驗證；Claude 模式已寫好，**使用者尚無 API 金鑰，未實際呼叫驗證**）
 3. [x] 語音朗讀（Web Speech API）、點某一步追問（示範模式已驗證；Claude 模式追問未實際呼叫）
-4. [ ] 範例課程存 DB、IP 次數限制與每日上限、分享連結
+4. [ ] IP 次數限制與每日上限（已完成，見 ADR 0005）；範例課程存 DB、分享連結（未做）
 5. [x] Docker Compose、CI、README、ADR、部署（GitHub：WanWanHsieh/whiteboard-tutor；Render 免費方案已上線：前端 https://whiteboard-tutor.onrender.com 、後端 https://whiteboard-tutor-api.onrender.com）
 
 ## 不做
@@ -54,10 +54,10 @@
   - `nginx:1.27-alpine` 可能已停止維護，換成目前的 stable 版（需下載映像，先問使用者）。
   - CI 的 action 版本（checkout@v4、setup-node@v4、setup-uv@v6）在 GitHub 實跑時確認有無淘汰警告。
   - nginx 尚未設定 CSP（Naive UI 會注入 inline style，需實測）；HSTS 在部署的 TLS 層加。
-- 第 4 階段做 IP 次數限制時：nginx 的 `$proxy_add_x_forwarded_for` 可被偽造，要改用 `$remote_addr`／X-Real-IP，並設定 uvicorn `--forwarded-allow-ips`。
+- 次數限制用 `TRUSTED_PROXY_HOPS` 從 `X-Forwarded-For` 右邊取訪客 IP（ADR 0005）；docker compose 為 1，Render 的層數要先實測。
 - 6 個示範追問中，只有 2x+3、畢氏定理在瀏覽器看過版面，其餘只通過自動檢查。
 - 可評估改用 FastAPI 內建 `max_body_size` 取代自寫 middleware（未驗證其行為）。
 - `npm audit`：開發相依有 5 個 moderate（glob、minimatch），只影響開發工具。
 - Claude 模式第一次用真金鑰時要驗證：structured outputs 能否接受目前 schema（含選填欄位與 discriminated union）、`fallbacks="default"` 參數、產出版面品質。
-- 第 4 階段前 Claude 模式沒有次數限制，不可對外公開。
+- 對外公開 Claude 模式前：實測 Render 代理層數、確認直接呼叫後端也受限制、在服務商端設定花費上限。
 - Render 免費後端與同 workspace 的 kline-lab（若為 Free）共用每月 750 小時；用完所有免費後端會停到下個月。
