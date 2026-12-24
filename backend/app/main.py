@@ -22,6 +22,7 @@ from app.services.generators.demo import (
     load_demo_lessons,
 )
 from app.services.lesson_service import LessonService
+from app.services.rate_limit import RateLimiter
 
 logger = logging.getLogger(__name__)
 
@@ -29,8 +30,11 @@ logger = logging.getLogger(__name__)
 PROMPT_EXAMPLE_FILE = DEMO_DIR / "triangle-area.json"
 
 
-def _error_response(status_code: int, code: str, message: str) -> JSONResponse:
-    return JSONResponse(status_code=status_code, content={"error": {"code": code, "message": message}})
+def _error_response(
+    status_code: int, code: str, message: str, headers: dict[str, str] | None = None
+) -> JSONResponse:
+    content = {"error": {"code": code, "message": message}}
+    return JSONResponse(status_code=status_code, content=content, headers=headers)
 
 
 def _build_generator(settings: Settings, demo: DemoLessonGenerator) -> LessonGenerator:
@@ -71,7 +75,14 @@ def create_app(settings: Settings | None = None, generator: LessonGenerator | No
     app.state.lesson_service = LessonService(
         generator or _build_generator(settings, demo),
         deadline_seconds=settings.generation_deadline_seconds,
+        rate_limiter=RateLimiter(
+            per_client=settings.rate_limit_per_ip,
+            window_seconds=settings.rate_limit_window_seconds,
+            daily_limit=settings.daily_generation_limit,
+            max_clients=settings.rate_limit_max_clients,
+        ),
     )
+    app.state.trusted_proxy_hops = settings.trusted_proxy_hops
     app.state.demo_questions = [
         DemoQuestion(question=lesson.question, locale=lesson.locale) for lesson in demo_lessons
     ]
@@ -83,7 +94,7 @@ def create_app(settings: Settings | None = None, generator: LessonGenerator | No
 
     @app.exception_handler(AppError)
     async def handle_app_error(_: Request, exc: AppError) -> JSONResponse:
-        return _error_response(exc.status_code, exc.code, exc.message)
+        return _error_response(exc.status_code, exc.code, exc.message, exc.headers)
 
     @app.exception_handler(RequestValidationError)
     async def handle_validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:

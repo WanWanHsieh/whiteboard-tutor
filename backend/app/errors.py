@@ -15,14 +15,18 @@ class ErrorCode(StrEnum):
     AI_UNAVAILABLE = "AI_UNAVAILABLE"
     NOT_CONFIGURED = "NOT_CONFIGURED"
     INTERNAL_ERROR = "INTERNAL_ERROR"
+    RATE_LIMITED = "RATE_LIMITED"
 
 
 class AppError(Exception):
-    def __init__(self, code: ErrorCode, message: str, status_code: int) -> None:
+    def __init__(
+        self, code: ErrorCode, message: str, status_code: int, headers: dict[str, str] | None = None
+    ) -> None:
         super().__init__(message)
         self.code = code
         self.message = message
         self.status_code = status_code
+        self.headers = headers
 
 
 class InvalidRequestError(AppError):
@@ -57,3 +61,8 @@ class AIUnavailableError(AppError):
 class NotConfiguredError(AppError):
     def __init__(self, message: str) -> None:
         super().__init__(ErrorCode.NOT_CONFIGURED, message, 503)
+
+
+class RateLimitedError(AppError):
+    def __init__(self, message: str, retry_after_seconds: int) -> None:
+        super().__init__(ErrorCode.RATE_LIMITED, message, 429, {"Retry-After": str(retry_after_seconds)})

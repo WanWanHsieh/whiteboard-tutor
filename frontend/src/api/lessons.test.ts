@@ -35,6 +35,14 @@ describe('generateLesson', () => {
     })
   })
 
+  it('maps the rate limit error', async () => {
+    mockFetch(429, { error: { code: 'RATE_LIMITED', message: 'x' } })
+    await expect(generateLesson('q', 'en')).rejects.toMatchObject({
+      code: 'RATE_LIMITED',
+      status: 429,
+    })
+  })
+
   it('treats unknown error bodies as internal errors', async () => {
     mockFetch(500, { detail: 'boom' })
     await expect(generateLesson('q', 'en')).rejects.toMatchObject({ code: 'INTERNAL_ERROR' })
