@@ -1,0 +1,38 @@
+{
+  "lesson_question": "圓面積怎麼算？",
+  "step_id": "s1",
+  "question": "為什麼是半徑的平方？",
+  "title": "把圓拼成長方形",
+  "locale": "zh-TW",
+  "subject": "math",
+  "steps": [
+    {
+      "id": "f1",
+      "narration": "把圓切成很多片小扇形，一片朝上、一片朝下交錯排好，會很接近一個長方形。",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "把圓切開重新排", "row": 0, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "circle", "kind": "text", "content": "很多小扇形", "row": 1, "col": 0 },
+        { "id": "rect", "kind": "text", "content": "接近長方形", "row": 1, "col": 2 },
+        { "id": "arrange", "kind": "arrow", "from": "circle", "to": "rect", "label": "交錯排好" }
+      ]
+    },
+    {
+      "id": "f2",
+      "narration": "這個長方形的高就是半徑 r。寬是圓周的一半，也就是圓周率乘以 r。",
+      "elements": [
+        { "id": "h", "kind": "text", "content": "高", "row": 3, "col": 0 },
+        { "id": "h-m", "kind": "math", "latex": "r", "row": 3, "col": 1 },
+        { "id": "w", "kind": "text", "content": "寬（圓周的一半）", "row": 4, "col": 0 },
+        { "id": "w-m", "kind": "math", "latex": "\\frac{2\\pi r}{2} = \\pi r", "row": 4, "col": 1 }
+      ]
+    },
+    {
+      "id": "f3",
+      "narration": "寬乘以高，r 出現兩次，所以是半徑的平方。",
+      "elements": [
+        { "id": "area", "kind": "math", "latex": "A = \\pi r \\times r = \\pi r^2", "row": 6, "col": 0, "size": "lg" },
+        { "id": "area-box", "kind": "box", "target": "area", "label": "r 乘了兩次" }
+      ]
+    }
+  ]
+}

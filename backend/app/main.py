@@ -84,7 +84,8 @@ def create_app(settings: Settings | None = None, generator: LessonGenerator | No
     )
     app.state.trusted_proxy_hops = settings.trusted_proxy_hops
     app.state.demo_questions = [
-        DemoQuestion(question=lesson.question, locale=lesson.locale) for lesson in demo_lessons
+        DemoQuestion(question=lesson.question, locale=lesson.locale, subject=lesson.draft.subject)
+        for lesson in demo_lessons
     ]
     app.state.demo_follow_ups = [
         DemoFollowUp(lesson_question=f.lesson_question, step_id=f.step_id, question=f.question)

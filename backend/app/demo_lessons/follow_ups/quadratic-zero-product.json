@@ -1,0 +1,38 @@
+{
+  "lesson_question": "How do I solve x² + 5x + 6 = 0?",
+  "step_id": "s5",
+  "question": "Why can I set each part to zero?",
+  "title": "The zero product rule",
+  "locale": "en",
+  "subject": "math",
+  "steps": [
+    {
+      "id": "f1",
+      "narration": "If two numbers multiply to zero, at least one of them must be zero.",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "Zero product rule", "row": 0, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "ab", "kind": "math", "latex": "a \\times b = 0", "row": 1, "col": 0, "size": "lg" },
+        { "id": "then", "kind": "text", "content": "a = 0 or b = 0", "row": 3, "col": 0 },
+        { "id": "so", "kind": "arrow", "from": "ab", "to": "then", "label": "so" }
+      ]
+    },
+    {
+      "id": "f2",
+      "narration": "Our two parts multiply to zero, so we check each one on its own.",
+      "elements": [
+        { "id": "p1", "kind": "math", "latex": "x + 2 = 0", "row": 5, "col": 0 },
+        { "id": "p2", "kind": "math", "latex": "x + 3 = 0", "row": 5, "col": 1 },
+        { "id": "r1", "kind": "math", "latex": "x = -2", "row": 6, "col": 0, "color": "green" },
+        { "id": "r2", "kind": "math", "latex": "x = -3", "row": 6, "col": 1, "color": "green" }
+      ]
+    },
+    {
+      "id": "f3",
+      "narration": "This only works with zero. If the product is 6, the parts could be 2 and 3, or 1 and 6, so you can't tell.",
+      "elements": [
+        { "id": "six", "kind": "math", "latex": "a \\times b = 6", "row": 8, "col": 0, "color": "red" },
+        { "id": "six-t", "kind": "text", "content": "too many options", "row": 8, "col": 1, "color": "red" }
+      ]
+    }
+  ]
+}

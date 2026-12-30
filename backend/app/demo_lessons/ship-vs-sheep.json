@@ -1,0 +1,53 @@
+{
+  "question": "How do I say ship and sheep differently?",
+  "title": "Ship or sheep?",
+  "locale": "en",
+  "subject": "english",
+  "steps": [
+    {
+      "id": "s1",
+      "narration": "These two words differ only in the vowel sound.",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "Ship or sheep?", "row": 0, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "ship", "kind": "text", "content": "ship", "row": 1, "col": 0, "size": "lg" },
+        { "id": "sheep", "kind": "text", "content": "sheep", "row": 1, "col": 1, "size": "lg" }
+      ]
+    },
+    {
+      "id": "s2",
+      "narration": "Ship has the short vowel. Sheep has the long vowel. The two dots mean the sound is long.",
+      "elements": [
+        { "id": "ship-ipa", "kind": "text", "content": "/ʃɪp/", "row": 3, "col": 0, "color": "blue" },
+        { "id": "sheep-ipa", "kind": "text", "content": "/ʃiːp/", "row": 3, "col": 1, "color": "red" },
+        { "id": "a1", "kind": "arrow", "from": "ship", "to": "ship-ipa" },
+        { "id": "a2", "kind": "arrow", "from": "sheep", "to": "sheep-ipa" }
+      ]
+    },
+    {
+      "id": "s3",
+      "narration": "For ship, keep your mouth relaxed and the sound short. For sheep, spread your lips like a smile and hold it longer.",
+      "elements": [
+        { "id": "ship-tip", "kind": "text", "content": "relaxed, short", "row": 4, "col": 0 },
+        { "id": "sheep-tip", "kind": "text", "content": "smile, longer", "row": 4, "col": 1 }
+      ]
+    },
+    {
+      "id": "s4",
+      "narration": "Many word pairs work the same way, like sit and seat, or fill and feel.",
+      "elements": [
+        { "id": "sit", "kind": "text", "content": "sit", "row": 6, "col": 0 },
+        { "id": "seat", "kind": "text", "content": "seat", "row": 6, "col": 1 },
+        { "id": "fill", "kind": "text", "content": "fill", "row": 7, "col": 0 },
+        { "id": "feel", "kind": "text", "content": "feel", "row": 7, "col": 1 }
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "To practice, say the pairs one after another and check that you can hear the difference.",
+      "elements": [
+        { "id": "practice", "kind": "text", "content": "Say them in pairs.", "row": 9, "col": 0, "color": "green" },
+        { "id": "practice-underline", "kind": "underline", "target": "practice", "label": "listen for the vowel", "color": "green" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "question": "時間前面用 in、on 還是 at？",
+  "title": "時間介系詞 in / on / at",
+  "locale": "zh-TW",
+  "subject": "english",
+  "steps": [
+    {
+      "id": "s1",
+      "narration": "看時間的範圍大小：範圍大用 in，某一天用 on，某個時刻用 at。",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "範圍：大 → 小", "row": 0, "col": 0, "size": "sm", "color": "blue" }
+      ]
+    },
+    {
+      "id": "s2",
+      "narration": "in 用在年、月、季節，例如 in 2025、in July。",
+      "elements": [
+        { "id": "in", "kind": "text", "content": "in", "row": 1, "col": 0, "size": "lg", "color": "blue" },
+        { "id": "in-use", "kind": "text", "content": "年、月、季節", "row": 1, "col": 1 },
+        { "id": "in-ex", "kind": "text", "content": "in July", "row": 1, "col": 2 }
+      ]
+    },
+    {
+      "id": "s3",
+      "narration": "on 用在星期和日期，也就是某一天，例如 on Monday。",
+      "elements": [
+        { "id": "on", "kind": "text", "content": "on", "row": 3, "col": 0, "size": "lg", "color": "green" },
+        { "id": "on-use", "kind": "text", "content": "星期、日期", "row": 3, "col": 1 },
+        { "id": "on-ex", "kind": "text", "content": "on Monday", "row": 3, "col": 2 }
+      ]
+    },
+    {
+      "id": "s4",
+      "narration": "at 用在幾點幾分，例如 at 7:30。",
+      "elements": [
+        { "id": "at", "kind": "text", "content": "at", "row": 5, "col": 0, "size": "lg", "color": "red" },
+        { "id": "at-use", "kind": "text", "content": "幾點幾分", "row": 5, "col": 1 },
+        { "id": "at-ex", "kind": "text", "content": "at 7:30", "row": 5, "col": 2 }
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "有些要直接記：早上是 in the morning，夜裡是 at night。",
+      "elements": [
+        { "id": "ex1", "kind": "text", "content": "in the morning", "row": 7, "col": 0 },
+        { "id": "ex2", "kind": "text", "content": "at night", "row": 7, "col": 1 },
+        { "id": "ex1-box", "kind": "box", "target": "ex1" },
+        { "id": "ex2-box", "kind": "box", "target": "ex2" }
+      ]
+    }
+  ]
+}

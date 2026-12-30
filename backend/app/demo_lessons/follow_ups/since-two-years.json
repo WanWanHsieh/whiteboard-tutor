@@ -1,0 +1,34 @@
+{
+  "lesson_question": "When do I use since and for?",
+  "step_id": "s2",
+  "question": "Can I say since two years?",
+  "title": "Since two years?",
+  "locale": "en",
+  "subject": "english",
+  "steps": [
+    {
+      "id": "f1",
+      "narration": "No. Two years is a length of time, not a starting point.",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "Since two years?", "row": 0, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "bad", "kind": "text", "content": "✗ since two years", "row": 1, "col": 0, "color": "red" },
+        { "id": "bad-underline", "kind": "underline", "target": "bad", "label": "a length, not a start" }
+      ]
+    },
+    {
+      "id": "f2",
+      "narration": "Say for two years instead.",
+      "elements": [
+        { "id": "good", "kind": "text", "content": "I've worked here for two years.", "row": 3, "col": 0, "color": "green" }
+      ]
+    },
+    {
+      "id": "f3",
+      "narration": "Or name the starting point, like since March.",
+      "elements": [
+        { "id": "good2", "kind": "text", "content": "I've worked here since March.", "row": 5, "col": 0, "color": "green" },
+        { "id": "good2-underline", "kind": "underline", "target": "good2", "label": "a starting point", "color": "green" }
+      ]
+    }
+  ]
+}

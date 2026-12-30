@@ -1,0 +1,49 @@
+{
+  "question": "為什麼負負得正？",
+  "title": "負負得正",
+  "locale": "zh-TW",
+  "subject": "math",
+  "steps": [
+    {
+      "id": "s1",
+      "narration": "我們用規律來看。先寫出幾個乘以負 2 的算式。",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "找規律", "row": 0, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "p3", "kind": "math", "latex": "3 \\times (-2) = -6", "row": 1, "col": 0 },
+        { "id": "p2", "kind": "math", "latex": "2 \\times (-2) = -4", "row": 2, "col": 0 },
+        { "id": "p1", "kind": "math", "latex": "1 \\times (-2) = -2", "row": 3, "col": 0 }
+      ]
+    },
+    {
+      "id": "s2",
+      "narration": "前面的數每次少 1，答案就每次多 2。",
+      "elements": [
+        { "id": "rule1", "kind": "text", "content": "前面：每次少 1", "row": 1, "col": 2, "size": "sm", "color": "blue" },
+        { "id": "rule2", "kind": "text", "content": "答案：每次多 2", "row": 2, "col": 2, "size": "sm", "color": "green" }
+      ]
+    },
+    {
+      "id": "s3",
+      "narration": "照這個規律繼續，0 乘以負 2 等於 0。",
+      "elements": [
+        { "id": "p0", "kind": "math", "latex": "0 \\times (-2) = 0", "row": 4, "col": 0 }
+      ]
+    },
+    {
+      "id": "s4",
+      "narration": "再少 1，變成負 1 乘以負 2，答案要再多 2，所以是正 2。負 2 乘以負 2 就是正 4。",
+      "elements": [
+        { "id": "n1", "kind": "math", "latex": "(-1) \\times (-2) = 2", "row": 5, "col": 0, "color": "red" },
+        { "id": "n2", "kind": "math", "latex": "(-2) \\times (-2) = 4", "row": 6, "col": 0, "color": "red" }
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "所以負數乘以負數會得到正數，規律才不會斷掉。",
+      "elements": [
+        { "id": "sum", "kind": "math", "latex": "(-) \\times (-) = (+)", "row": 8, "col": 0, "size": "lg" },
+        { "id": "sum-box", "kind": "box", "target": "sum", "label": "負負得正" }
+      ]
+    }
+  ]
+}

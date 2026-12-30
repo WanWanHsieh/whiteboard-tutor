@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.schemas.lesson import Lesson, LessonLocale
+from app.schemas.lesson import Lesson, LessonLocale, LessonSubject
 
 
 class GenerateLessonRequest(BaseModel):
@@ -24,6 +24,7 @@ class FollowUpRequest(BaseModel):
 class DemoQuestion(BaseModel):
     question: str
     locale: LessonLocale
+    subject: LessonSubject
 
 
 class DemoFollowUp(BaseModel):

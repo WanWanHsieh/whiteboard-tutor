@@ -1,0 +1,48 @@
+{
+  "question": "圓面積怎麼算？",
+  "title": "圓面積",
+  "locale": "zh-TW",
+  "subject": "math",
+  "steps": [
+    {
+      "id": "s1",
+      "narration": "圓的面積等於圓周率乘以半徑的平方。",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "圓面積", "row": 0, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "formula", "kind": "math", "latex": "A = \\pi \\times r^2", "row": 1, "col": 0, "size": "lg" }
+      ]
+    },
+    {
+      "id": "s2",
+      "narration": "r 是半徑，也就是圓心到圓周的距離。圓周率大約是 3.14。",
+      "elements": [
+        { "id": "r", "kind": "text", "content": "r：半徑", "row": 3, "col": 0 },
+        { "id": "pi", "kind": "math", "latex": "\\pi \\approx 3.14", "row": 3, "col": 1 }
+      ]
+    },
+    {
+      "id": "s3",
+      "narration": "來算一題：半徑是 5，先算 5 的平方，等於 25。",
+      "elements": [
+        { "id": "example", "kind": "text", "content": "例：半徑 5", "row": 4, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "sub", "kind": "math", "latex": "A = \\pi \\times 5^2 = 25\\pi", "row": 5, "col": 0 }
+      ]
+    },
+    {
+      "id": "s4",
+      "narration": "25 乘以 3.14，大約是 78.5。",
+      "elements": [
+        { "id": "result", "kind": "math", "latex": "A \\approx 78.5", "row": 7, "col": 0, "size": "lg" },
+        { "id": "calc", "kind": "arrow", "from": "sub", "to": "result", "label": "25 × 3.14" },
+        { "id": "result-circle", "kind": "circle", "target": "result", "label": "答案" }
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "小心，公式用的是半徑。題目給直徑的話，要先除以 2。",
+      "elements": [
+        { "id": "warn", "kind": "text", "content": "給直徑，先除以 2", "row": 7, "col": 2, "size": "sm", "color": "red" }
+      ]
+    }
+  ]
+}

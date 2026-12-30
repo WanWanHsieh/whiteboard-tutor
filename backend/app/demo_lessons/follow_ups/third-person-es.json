@@ -1,0 +1,37 @@
+{
+  "lesson_question": "第三人稱單數動詞為什麼要加 s？",
+  "step_id": "s1",
+  "question": "什麼時候要加 es？",
+  "title": "加 s、es 還是 ies",
+  "locale": "zh-TW",
+  "subject": "english",
+  "steps": [
+    {
+      "id": "f1",
+      "narration": "字尾是 s、x、ch、sh 或 o，通常加 es，例如 watches 和 goes。",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "加 s、es 還是 ies", "row": 0, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "watch", "kind": "text", "content": "watch → watches", "row": 1, "col": 0 },
+        { "id": "go", "kind": "text", "content": "go → goes", "row": 1, "col": 1 }
+      ]
+    },
+    {
+      "id": "f2",
+      "narration": "字尾是子音加 y，去掉 y 再加 ies，例如 study 變成 studies。",
+      "elements": [
+        { "id": "study", "kind": "text", "content": "study → studies", "row": 3, "col": 0 },
+        { "id": "study-underline", "kind": "underline", "target": "study", "label": "子音 + y", "color": "red" }
+      ]
+    },
+    {
+      "id": "f3",
+      "narration": "字尾是母音加 y，直接加 s，例如 play 變成 plays。have 比較特別，變成 has。",
+      "elements": [
+        { "id": "play", "kind": "text", "content": "play → plays", "row": 5, "col": 0 },
+        { "id": "play-underline", "kind": "underline", "target": "play", "label": "母音 + y", "color": "green" },
+        { "id": "have", "kind": "text", "content": "have → has", "row": 5, "col": 1 },
+        { "id": "have-box", "kind": "box", "target": "have", "label": "特別記" }
+      ]
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, shallowRef } from 'vue'
-import { NButton, NInput, NSelect, NTag } from 'naive-ui'
+import { NButton, NInput, NRadioButton, NRadioGroup, NSelect, NTag } from 'naive-ui'
 import { useI18n } from 'vue-i18n'
 import type { DemoQuestion, GeneratorMode } from '@/api/lessons'
-import type { LessonLocale } from '@/types/lesson'
+import type { LessonLocale, LessonSubject } from '@/types/lesson'
 
 const { pending, mode, available, demoQuestions } = defineProps<{
   pending: boolean
@@ -18,12 +18,24 @@ const emit = defineEmits<{
 }>()
 
 const MAX_LENGTH = 300
+const SUBJECTS: readonly LessonSubject[] = ['math', 'english']
 
 const { t, locale: uiLocale } = useI18n()
 
 const question = shallowRef('')
 const narrationLocale = shallowRef<LessonLocale>(uiLocale.value === 'en' ? 'en' : 'zh-TW')
 const showEmptyError = shallowRef(false)
+
+const demoSubject = shallowRef<LessonSubject>('math')
+
+/** 目前科目的示範問題；與介面語言相同的排前面 */
+const visibleDemoQuestions = computed(() => {
+  const items = demoQuestions.filter((item) => item.subject === demoSubject.value)
+  return [
+    ...items.filter((item) => item.locale === uiLocale.value),
+    ...items.filter((item) => item.locale !== uiLocale.value),
+  ]
+})
 
 const localeOptions = computed(() => [
   { label: t('ask.narration.zh-TW'), value: 'zh-TW' },
@@ -91,9 +103,21 @@ function askDemo(item: DemoQuestion) {
     </p>
     <div v-if="mode === 'demo' && demoQuestions.length > 0" class="demo-questions">
       <span class="demo-label">{{ t('ask.tryThese') }}</span>
+      <NRadioGroup
+        v-model:value="demoSubject"
+        size="small"
+        role="radiogroup"
+        :aria-label="t('ask.demoSubject')"
+        @keydown.enter.prevent
+      >
+        <NRadioButton v-for="subject in SUBJECTS" :key="subject" :value="subject">
+          {{ t(`lesson.subject.${subject}`) }}
+        </NRadioButton>
+      </NRadioGroup>
       <NButton
-        v-for="item in demoQuestions"
+        v-for="item in visibleDemoQuestions"
         :key="item.question"
+        class="demo-question"
         size="small"
         secondary
         round
@@ -153,6 +177,17 @@ function askDemo(item: DemoQuestion) {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+/* 窄螢幕上長問題要換行，不能超出卡片 */
+.demo-question {
+  max-width: 100%;
+  height: auto;
+  min-height: 28px;
+  padding-block: 3px;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
 }
 
 .demo-label {

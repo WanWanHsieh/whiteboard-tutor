@@ -9,8 +9,11 @@ def test_health(client: TestClient) -> None:
 def test_meta_lists_demo_questions(client: TestClient) -> None:
     body = client.get("/api/meta").json()
     assert body["mode"] == "demo"
-    assert {"question": "三角形面積怎麼算？", "locale": "zh-TW"} in body["demo_questions"]
-    assert len(body["demo_questions"]) == 4
+    assert {"question": "三角形面積怎麼算？", "locale": "zh-TW", "subject": "math"} in body["demo_questions"]
+    assert {q["subject"] for q in body["demo_questions"]} == {"math", "english"}
+    # 每一題都有對應的追問，示範模式才能完整體驗
+    questions = {q["question"] for q in body["demo_questions"]}
+    assert questions <= {f["lesson_question"] for f in body["demo_follow_ups"]}
 
 
 def test_generate_demo_lesson(client: TestClient) -> None:

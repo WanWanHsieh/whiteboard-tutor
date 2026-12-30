@@ -1,0 +1,49 @@
+{
+  "question": "When do I use since and for?",
+  "title": "Since or for?",
+  "locale": "en",
+  "subject": "english",
+  "steps": [
+    {
+      "id": "s1",
+      "narration": "Both tell us how long something has been true, but they need different kinds of time.",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "Since or for?", "row": 0, "col": 0, "size": "sm", "color": "blue" }
+      ]
+    },
+    {
+      "id": "s2",
+      "narration": "Use since with a starting point. Use for with a length of time.",
+      "elements": [
+        { "id": "since", "kind": "text", "content": "since + start", "row": 1, "col": 0, "color": "blue" },
+        { "id": "for", "kind": "text", "content": "for + length", "row": 1, "col": 2, "color": "green" }
+      ]
+    },
+    {
+      "id": "s3",
+      "narration": "Starting points are things like 2020 or Monday. Lengths are things like five years or two days.",
+      "elements": [
+        { "id": "since-ex", "kind": "text", "content": "since 2020", "row": 3, "col": 0 },
+        { "id": "for-ex", "kind": "text", "content": "for five years", "row": 3, "col": 2 },
+        { "id": "a1", "kind": "arrow", "from": "since", "to": "since-ex" },
+        { "id": "a2", "kind": "arrow", "from": "for", "to": "for-ex" }
+      ]
+    },
+    {
+      "id": "s4",
+      "narration": "Put them in a sentence: I have lived here since 2020. I have lived here for five years.",
+      "elements": [
+        { "id": "s-since", "kind": "text", "content": "I have lived here since 2020.", "row": 5, "col": 0 },
+        { "id": "s-for", "kind": "text", "content": "I have lived here for five years.", "row": 6, "col": 0 }
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "Ask yourself a question. When did it start? Use since. How long? Use for.",
+      "elements": [
+        { "id": "ask1", "kind": "text", "content": "When did it start? → since", "row": 8, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "ask2", "kind": "text", "content": "How long? → for", "row": 9, "col": 0, "size": "sm", "color": "green" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "lesson_question": "為什麼負負得正？",
+  "step_id": "s4",
+  "question": "可以舉生活的例子嗎？",
+  "title": "用花錢來想",
+  "locale": "zh-TW",
+  "subject": "math",
+  "steps": [
+    {
+      "id": "f1",
+      "narration": "假設你每天花 2 元，錢每天的變化就是負 2。",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "每天花 2 元", "row": 0, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "day", "kind": "text", "content": "每天的變化", "row": 1, "col": 0 },
+        { "id": "day-m", "kind": "math", "latex": "-2", "row": 1, "col": 1 }
+      ]
+    },
+    {
+      "id": "f2",
+      "narration": "3 天後是正 3，錢會少 6 元。",
+      "elements": [
+        { "id": "later", "kind": "text", "content": "3 天後", "row": 3, "col": 0 },
+        { "id": "later-m", "kind": "math", "latex": "3 \\times (-2) = -6", "row": 3, "col": 1 },
+        { "id": "later-t", "kind": "text", "content": "少 6 元", "row": 3, "col": 2, "color": "red" }
+      ]
+    },
+    {
+      "id": "f3",
+      "narration": "反過來看 3 天前，也就是負 3。那時候的錢比現在多 6 元，所以負 3 乘以負 2 等於正 6。",
+      "elements": [
+        { "id": "ago", "kind": "text", "content": "3 天前", "row": 5, "col": 0 },
+        { "id": "ago-m", "kind": "math", "latex": "(-3) \\times (-2) = 6", "row": 5, "col": 1 },
+        { "id": "ago-t", "kind": "text", "content": "多 6 元", "row": 5, "col": 2, "color": "green" },
+        { "id": "ago-m-box", "kind": "box", "target": "ago-m", "label": "負負得正" }
+      ]
+    }
+  ]
+}

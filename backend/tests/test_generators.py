@@ -13,6 +13,7 @@ from app.errors import (
     NotConfiguredError,
     UnsupportedQuestionError,
 )
+from app.schemas.lesson import Lesson
 from app.services.generators.base import RetryFeedback
 from app.services.generators.claude import (
     FALLBACK_BETA,
@@ -21,6 +22,7 @@ from app.services.generators.claude import (
     create_claude_generator,
 )
 from app.services.generators.demo import DemoLessonGenerator, load_demo_lessons, normalize_question
+from app.services.validation import validate_lesson
 
 # ---------- 示範模式 ----------
 
@@ -32,11 +34,67 @@ def test_normalize_question_ignores_case_spacing_and_punctuation() -> None:
     )
 
 
+# 期望值與前端 normalize.test.ts 的同名測試一致，兩邊規則才不會走樣
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("1/2 − 1/3 怎麼算？", "1/2-1/3怎麼算"),
+        ("1/2 × 1/3", "1/2×1/3"),
+        ("x² - 5x + 6 = 0", "x2-5x+6=0"),
+        ("1.5 + 2.", "1.5+2"),
+        ("½ + ⅓", "1/2+1/3"),
+        ("x^2 = 4, ok?", "x2=4ok"),
+        ("-x² + 5(x + √6)%", "-x2+5(x+√6)%"),
+        ("a/an — well-known", "aanwellknown"),
+    ],
+)
+def test_normalize_question_keeps_math_operators(text: str, expected: str) -> None:
+    assert normalize_question(text) == expected
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "1/2 - 1/3 怎麼算？",
+        "1/2 × 1/3 怎麼算？",
+        "How do I solve x² - 5x + 6 = 0?",
+        "How do I solve x² + 5x - 6 = 0?",
+        "How do I solve -x² + 5x + 6 = 0?",
+        "How do I solve x² + 5(x + 6) = 0?",
+        "How do I solve x² + 5^x + 6 = 0?",
+        "(1/2 + 1)/3 怎麼算？",
+        "-(1/2 + 1/3) 怎麼算？",
+        "√1/2 + 1/3 怎麼算？",
+    ],
+)
+def test_demo_generator_does_not_answer_a_different_calculation(question: str) -> None:
+    generator = DemoLessonGenerator(load_demo_lessons())
+    with pytest.raises(DemoQuestionNotFoundError):
+        asyncio.run(generator.generate(question, "en"))
+
+
 def test_demo_generator_returns_matching_lesson() -> None:
     generator = DemoLessonGenerator(load_demo_lessons())
     draft = asyncio.run(generator.generate("what is the pythagorean theorem", "en"))
     assert draft.title == "The Pythagorean theorem"
     assert draft.subject == "math"
+
+
+def test_demo_lessons_are_valid_scripts_with_unique_questions() -> None:
+    lessons = load_demo_lessons()
+    for item in lessons:
+        draft = item.draft
+        lesson = Lesson(
+            id="l",
+            title=draft.title,
+            locale=draft.locale,
+            subject=draft.subject,
+            question=item.question,
+            steps=draft.steps,
+        )
+        assert validate_lesson(lesson) == [], item.question
+    # 問題以正規化後的文字當索引，重複的話後面的會蓋掉前面的
+    assert len({normalize_question(item.question) for item in lessons}) == len(lessons)
 
 
 def test_demo_generator_rejects_unknown_question() -> None:

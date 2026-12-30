@@ -1,0 +1,48 @@
+{
+  "question": "打八折再打九折是幾折？",
+  "title": "連續打折",
+  "locale": "zh-TW",
+  "subject": "math",
+  "steps": [
+    {
+      "id": "s1",
+      "narration": "打八折就是付原價的百分之八十，也就是乘以 0.8。",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "連續打折", "row": 0, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "d8", "kind": "text", "content": "八折", "row": 1, "col": 0 },
+        { "id": "d8-m", "kind": "math", "latex": "\\times 0.8", "row": 1, "col": 1 }
+      ]
+    },
+    {
+      "id": "s2",
+      "narration": "打九折就是再乘以 0.9。",
+      "elements": [
+        { "id": "d9", "kind": "text", "content": "九折", "row": 2, "col": 0 },
+        { "id": "d9-m", "kind": "math", "latex": "\\times 0.9", "row": 2, "col": 1 }
+      ]
+    },
+    {
+      "id": "s3",
+      "narration": "連續打折要用乘的：0.8 乘以 0.9 等於 0.72。",
+      "elements": [
+        { "id": "product", "kind": "math", "latex": "0.8 \\times 0.9 = 0.72", "row": 4, "col": 0, "size": "lg" }
+      ]
+    },
+    {
+      "id": "s4",
+      "narration": "0.72 就是七二折。1000 元的東西，最後付 720 元。",
+      "elements": [
+        { "id": "product-box", "kind": "box", "target": "product", "label": "七二折" },
+        { "id": "price", "kind": "math", "latex": "1000 \\times 0.72 = 720", "row": 6, "col": 0 }
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "別直接用減的，以為八折再九折就是七折。第二次打折的對象，是已經打過八折的價錢。",
+      "elements": [
+        { "id": "warn", "kind": "text", "content": "✗ 不是七折", "row": 8, "col": 0, "color": "red" },
+        { "id": "warn-why", "kind": "text", "content": "第二次是折「折後價」", "row": 8, "col": 1, "size": "sm" }
+      ]
+    }
+  ]
+}

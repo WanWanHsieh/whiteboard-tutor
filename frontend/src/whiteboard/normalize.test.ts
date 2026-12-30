@@ -19,7 +19,21 @@ describe('normalizeQuestion', () => {
     expect(normalizeQuestion("What's the difference between A and AN?")).toBe(
       'whatsthedifferencebetweenaandan',
     )
-    expect(normalizeQuestion('怎麼解 ２x＋３＝11?')).toBe('怎麼解2x311')
+    expect(normalizeQuestion('怎麼解 ２x＋３＝11?')).toBe('怎麼解2x+3=11')
+  })
+
+  // 期望值與後端 test_generators.py 的同名測試一致，兩邊規則才不會走樣
+  it.each([
+    ['1/2 − 1/3 怎麼算？', '1/2-1/3怎麼算'],
+    ['1/2 × 1/3', '1/2×1/3'],
+    ['x² - 5x + 6 = 0', 'x2-5x+6=0'],
+    ['1.5 + 2.', '1.5+2'],
+    ['½ + ⅓', '1/2+1/3'],
+    ['x^2 = 4, ok?', 'x2=4ok'],
+    ['-x² + 5(x + √6)%', '-x2+5(x+√6)%'],
+    ['a/an — well-known', 'aanwellknown'],
+  ])('keeps math operators: %s', (text, expected) => {
+    expect(normalizeQuestion(text)).toBe(expected)
   })
 })
 

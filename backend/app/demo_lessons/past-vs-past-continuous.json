@@ -1,0 +1,49 @@
+{
+  "question": "過去式和過去進行式差在哪？",
+  "title": "過去式與過去進行式",
+  "locale": "zh-TW",
+  "subject": "english",
+  "steps": [
+    {
+      "id": "s1",
+      "narration": "過去式說的是已經結束的動作。I watched TV last night. 昨晚看了電視。",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "過去式／過去進行式", "row": 0, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "past", "kind": "text", "content": "I watched TV last night.", "row": 1, "col": 0 },
+        { "id": "past-underline", "kind": "underline", "target": "past", "label": "已經結束" }
+      ]
+    },
+    {
+      "id": "s2",
+      "narration": "過去進行式說的是過去某個時間點，動作正在進行。用 was 或 were，加上動詞 ing。",
+      "elements": [
+        { "id": "form", "kind": "text", "content": "was / were + V-ing", "row": 3, "col": 0, "color": "blue" },
+        { "id": "cont", "kind": "text", "content": "I was watching TV at 8.", "row": 4, "col": 0 },
+        { "id": "cont-underline", "kind": "underline", "target": "cont", "label": "8 點時正在看", "color": "green" }
+      ]
+    },
+    {
+      "id": "s3",
+      "narration": "兩個常常一起用：I was watching TV when he called. 他打來的時候，我正在看電視。",
+      "elements": [
+        { "id": "long", "kind": "text", "content": "I was watching TV", "row": 6, "col": 0 },
+        { "id": "short", "kind": "text", "content": "when he called.", "row": 6, "col": 1 }
+      ]
+    },
+    {
+      "id": "s4",
+      "narration": "看電視是持續比較久的動作，用過去進行式；打電話是中途發生的短動作，用過去式。",
+      "elements": [
+        { "id": "long-box", "kind": "box", "target": "long", "label": "持續的動作", "color": "green" },
+        { "id": "short-box", "kind": "box", "target": "short", "label": "中途發生" }
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "記住：背景動作用進行式，突然發生的事用過去式。",
+      "elements": [
+        { "id": "sum", "kind": "text", "content": "背景用進行式，突發用過去式", "row": 8, "col": 0, "size": "sm", "color": "blue" }
+      ]
+    }
+  ]
+}
