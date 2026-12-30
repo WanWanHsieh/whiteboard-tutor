@@ -1,0 +1,35 @@
+{
+  "lesson_question": "1/2 + 1/3 怎麼算？",
+  "step_id": "s4",
+  "question": "為什麼分母不用相加？",
+  "title": "分母代表每份的大小",
+  "locale": "zh-TW",
+  "subject": "math",
+  "steps": [
+    {
+      "id": "f1",
+      "narration": "把一個披薩切成 6 片，每片就是六分之一。分母 6 說的是每片有多大。",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "分母＝每片的大小", "row": 0, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "slice", "kind": "text", "content": "切成 6 片，每片", "row": 1, "col": 0 },
+        { "id": "slice-m", "kind": "math", "latex": "\\frac{1}{6}", "row": 1, "col": 1 }
+      ]
+    },
+    {
+      "id": "f2",
+      "narration": "3 片加 2 片是 5 片。片數變多，但每片的大小沒變，所以分母還是 6。",
+      "elements": [
+        { "id": "count", "kind": "text", "content": "3 片 + 2 片 = 5 片", "row": 3, "col": 0 },
+        { "id": "ok", "kind": "math", "latex": "\\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}", "row": 4, "col": 0, "color": "green" }
+      ]
+    },
+    {
+      "id": "f3",
+      "narration": "如果連分母也相加，會得到十二分之五，比二分之一還小。越加越小，一定不對。",
+      "elements": [
+        { "id": "bad", "kind": "math", "latex": "\\frac{3+2}{6+6} = \\frac{5}{12}", "row": 6, "col": 0, "color": "red" },
+        { "id": "bad-note", "kind": "text", "content": "✗ 比一半還小", "row": 6, "col": 1, "color": "red" }
+      ]
+    }
+  ]
+}

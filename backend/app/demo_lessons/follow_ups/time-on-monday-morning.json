@@ -1,0 +1,35 @@
+{
+  "lesson_question": "時間前面用 in、on 還是 at？",
+  "step_id": "s5",
+  "question": "那星期一早上要用哪一個？",
+  "title": "on Monday morning",
+  "locale": "zh-TW",
+  "subject": "english",
+  "steps": [
+    {
+      "id": "f1",
+      "narration": "單獨說早上，用 in the morning。",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "只說早上", "row": 0, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "morning", "kind": "text", "content": "in the morning", "row": 1, "col": 0 }
+      ]
+    },
+    {
+      "id": "f2",
+      "narration": "但是說了星期一，就變成特定某一天的早上，要用 on。",
+      "elements": [
+        { "id": "monday", "kind": "text", "content": "on Monday morning", "row": 3, "col": 0, "size": "lg" },
+        { "id": "monday-box", "kind": "box", "target": "monday", "label": "特定的一天 → on", "color": "green" },
+        { "id": "add", "kind": "arrow", "from": "morning", "to": "monday", "label": "加上星期一" }
+      ]
+    },
+    {
+      "id": "f3",
+      "narration": "同樣地，生日那天晚上是 on the evening of my birthday。",
+      "elements": [
+        { "id": "birthday", "kind": "text", "content": "on the evening of my birthday", "row": 6, "col": 0 },
+        { "id": "birthday-underline", "kind": "underline", "target": "birthday", "label": "也是特定的一天", "color": "green" }
+      ]
+    }
+  ]
+}

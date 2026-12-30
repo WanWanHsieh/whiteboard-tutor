@@ -65,11 +65,15 @@ describe('fetchMeta', () => {
   it('maps snake_case fields and drops invalid questions', async () => {
     mockFetch(200, {
       mode: 'demo',
-      demo_questions: [{ question: 'a or an?', locale: 'en' }, { question: 1 }],
+      demo_questions: [
+        { question: 'a or an?', locale: 'en', subject: 'english' },
+        { question: 'no subject', locale: 'en' },
+        { question: 1 },
+      ],
     })
     expect(await fetchMeta()).toEqual({
       mode: 'demo',
-      demoQuestions: [{ question: 'a or an?', locale: 'en' }],
+      demoQuestions: [{ question: 'a or an?', locale: 'en', subject: 'english' }],
       demoFollowUps: [],
     })
   })

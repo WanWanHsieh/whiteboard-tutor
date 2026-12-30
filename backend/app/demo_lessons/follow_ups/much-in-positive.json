@@ -1,0 +1,36 @@
+{
+  "lesson_question": "much 和 many 怎麼分？",
+  "step_id": "s5",
+  "question": "I have much money 這樣說對嗎？",
+  "title": "肯定句多用 a lot of",
+  "locale": "zh-TW",
+  "subject": "english",
+  "steps": [
+    {
+      "id": "f1",
+      "narration": "意思看得懂，但日常對話很少這樣說，聽起來不自然。",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "肯定句裡的 much", "row": 0, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "odd", "kind": "text", "content": "I have much money.", "row": 1, "col": 0 },
+        { "id": "odd-underline", "kind": "underline", "target": "odd", "label": "不自然" }
+      ]
+    },
+    {
+      "id": "f2",
+      "narration": "肯定句通常會說 a lot of：I have a lot of money.",
+      "elements": [
+        { "id": "good", "kind": "text", "content": "I have a lot of money.", "row": 3, "col": 0, "color": "green" }
+      ]
+    },
+    {
+      "id": "f3",
+      "narration": "much 比較常用在否定句和疑問句：I don't have much money.",
+      "elements": [
+        { "id": "neg", "kind": "text", "content": "I don't have much money.", "row": 5, "col": 0 },
+        { "id": "neg-underline", "kind": "underline", "target": "neg", "label": "否定句：自然", "color": "green" },
+        { "id": "ask", "kind": "text", "content": "Do you have much time?", "row": 7, "col": 0 },
+        { "id": "ask-underline", "kind": "underline", "target": "ask", "label": "疑問句：自然", "color": "green" }
+      ]
+    }
+  ]
+}

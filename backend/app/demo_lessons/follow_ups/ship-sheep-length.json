@@ -1,0 +1,35 @@
+{
+  "lesson_question": "How do I say ship and sheep differently?",
+  "step_id": "s3",
+  "question": "Is it only about length?",
+  "title": "Not just length",
+  "locale": "en",
+  "subject": "english",
+  "steps": [
+    {
+      "id": "f1",
+      "narration": "No. The sound itself is different, not just how long it lasts.",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "Not just length", "row": 0, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "i", "kind": "text", "content": "/ɪ/ as in ship", "row": 1, "col": 0 },
+        { "id": "ii", "kind": "text", "content": "/iː/ as in sheep", "row": 1, "col": 1 }
+      ]
+    },
+    {
+      "id": "f2",
+      "narration": "For sheep, your tongue is higher and further forward, and your lips are spread. For ship, everything is a little lower and looser.",
+      "elements": [
+        { "id": "low", "kind": "text", "content": "tongue a bit lower", "row": 2, "col": 0, "size": "sm" },
+        { "id": "high", "kind": "text", "content": "tongue high, front", "row": 2, "col": 1, "size": "sm" }
+      ]
+    },
+    {
+      "id": "f3",
+      "narration": "So a very long ship still doesn't sound like sheep. Change the mouth shape first, then the length.",
+      "elements": [
+        { "id": "order", "kind": "text", "content": "Shape first, then length.", "row": 4, "col": 0 },
+        { "id": "order-box", "kind": "box", "target": "order", "color": "green" }
+      ]
+    }
+  ]
+}

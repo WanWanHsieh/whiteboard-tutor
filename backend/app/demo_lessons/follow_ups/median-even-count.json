@@ -1,0 +1,33 @@
+{
+  "lesson_question": "What's the difference between the mean and the median?",
+  "step_id": "s3",
+  "question": "What if there's an even number of values?",
+  "title": "Median of an even count",
+  "locale": "en",
+  "subject": "math",
+  "steps": [
+    {
+      "id": "f1",
+      "narration": "With four numbers, there isn't a single middle number. There are two.",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "Four numbers", "row": 0, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "data", "kind": "math", "latex": "1,\\ \\boxed{3,\\ 5},\\ 9", "row": 1, "col": 0, "size": "lg" }
+      ]
+    },
+    {
+      "id": "f2",
+      "narration": "Take the mean of the two middle numbers. 3 plus 5 is 8, and half of 8 is 4.",
+      "elements": [
+        { "id": "calc", "kind": "math", "latex": "\\frac{3 + 5}{2} = 4", "row": 3, "col": 0, "size": "lg" },
+        { "id": "calc-circle", "kind": "circle", "target": "calc", "label": "median" }
+      ]
+    },
+    {
+      "id": "f3",
+      "narration": "The median doesn't have to be one of the numbers in the list.",
+      "elements": [
+        { "id": "note", "kind": "text", "content": "4 isn't in the list, and that's OK.", "row": 5, "col": 0, "size": "sm", "color": "green" }
+      ]
+    }
+  ]
+}

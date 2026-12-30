@@ -1,0 +1,35 @@
+{
+  "lesson_question": "打八折再打九折是幾折？",
+  "step_id": "s3",
+  "question": "先打九折再打八折，會不一樣嗎？",
+  "title": "順序不影響",
+  "locale": "zh-TW",
+  "subject": "math",
+  "steps": [
+    {
+      "id": "f1",
+      "narration": "先八折再九折：1000 元先變成 800，再變成 720。",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "換順序比比看", "row": 0, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "a", "kind": "text", "content": "先八折", "row": 1, "col": 0 },
+        { "id": "a-m", "kind": "math", "latex": "1000 \\to 800 \\to 720", "row": 1, "col": 1 }
+      ]
+    },
+    {
+      "id": "f2",
+      "narration": "先九折再八折：1000 元先變成 900，再變成 720，結果一樣。",
+      "elements": [
+        { "id": "b", "kind": "text", "content": "先九折", "row": 3, "col": 0 },
+        { "id": "b-m", "kind": "math", "latex": "1000 \\to 900 \\to 720", "row": 3, "col": 1 }
+      ]
+    },
+    {
+      "id": "f3",
+      "narration": "因為乘法可以交換順序，先乘哪一個都一樣。",
+      "elements": [
+        { "id": "swap", "kind": "math", "latex": "0.8 \\times 0.9 = 0.9 \\times 0.8", "row": 5, "col": 0, "size": "lg", "color": "green" },
+        { "id": "swap-underline", "kind": "underline", "target": "swap", "label": "乘法可以交換" }
+      ]
+    }
+  ]
+}

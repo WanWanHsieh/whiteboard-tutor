@@ -1,0 +1,50 @@
+{
+  "question": "How do I solve x² + 5x + 6 = 0?",
+  "title": "Solving by factoring",
+  "locale": "en",
+  "subject": "math",
+  "steps": [
+    {
+      "id": "s1",
+      "narration": "Let's solve this quadratic equation by factoring.",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "Solve by factoring", "row": 0, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "eq", "kind": "math", "latex": "x^2 + 5x + 6 = 0", "row": 1, "col": 0, "size": "lg" }
+      ]
+    },
+    {
+      "id": "s2",
+      "narration": "Look for two numbers that multiply to 6 and add up to 5.",
+      "elements": [
+        { "id": "mul", "kind": "text", "content": "multiply to 6", "row": 3, "col": 0 },
+        { "id": "add", "kind": "text", "content": "add up to 5", "row": 3, "col": 1 }
+      ]
+    },
+    {
+      "id": "s3",
+      "narration": "2 and 3 work. 2 times 3 is 6, and 2 plus 3 is 5.",
+      "elements": [
+        { "id": "mul-m", "kind": "math", "latex": "2 \\times 3 = 6", "row": 4, "col": 0, "color": "green" },
+        { "id": "add-m", "kind": "math", "latex": "2 + 3 = 5", "row": 4, "col": 1, "color": "green" }
+      ]
+    },
+    {
+      "id": "s4",
+      "narration": "So we can write the left side as x plus 2, times x plus 3.",
+      "elements": [
+        { "id": "factored", "kind": "math", "latex": "(x + 2)(x + 3) = 0", "row": 6, "col": 0, "size": "lg" }
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "One of the parts has to be zero, so x is negative 2 or negative 3.",
+      "elements": [
+        { "id": "x1", "kind": "math", "latex": "x = -2", "row": 8, "col": 0 },
+        { "id": "or", "kind": "text", "content": "or", "row": 8, "col": 1 },
+        { "id": "x2", "kind": "math", "latex": "x = -3", "row": 8, "col": 2 },
+        { "id": "x1-circle", "kind": "circle", "target": "x1" },
+        { "id": "x2-circle", "kind": "circle", "target": "x2" }
+      ]
+    }
+  ]
+}

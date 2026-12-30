@@ -1,0 +1,50 @@
+{
+  "question": "第三人稱單數動詞為什麼要加 s？",
+  "title": "第三人稱單數加 s",
+  "locale": "zh-TW",
+  "subject": "english",
+  "steps": [
+    {
+      "id": "s1",
+      "narration": "現在式的動詞要看主詞。主詞是 he、she、it 或單一的人事物時，動詞加 s。",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "現在式看主詞", "row": 0, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "i", "kind": "text", "content": "I / you / we / they", "row": 1, "col": 0 },
+        { "id": "i-v", "kind": "text", "content": "play", "row": 1, "col": 2 },
+        { "id": "he", "kind": "text", "content": "he / she / it", "row": 2, "col": 0 },
+        { "id": "he-v", "kind": "text", "content": "plays", "row": 2, "col": 2, "color": "red" }
+      ]
+    },
+    {
+      "id": "s2",
+      "narration": "例如 I play tennis，換成 he 就是 He plays tennis。",
+      "elements": [
+        { "id": "ex1", "kind": "text", "content": "I play tennis.", "row": 4, "col": 0 },
+        { "id": "ex2", "kind": "text", "content": "He plays tennis.", "row": 4, "col": 2 },
+        { "id": "change", "kind": "arrow", "from": "ex1", "to": "ex2", "label": "主詞換成 he" }
+      ]
+    },
+    {
+      "id": "s3",
+      "narration": "為什麼只有它要加？古英文裡，不同人稱的動詞有不同字尾，後來大多消失，只剩第三人稱單數留了下來。",
+      "elements": [
+        { "id": "why", "kind": "text", "content": "古英文字尾留下來的", "row": 5, "col": 0, "size": "sm", "color": "blue" }
+      ]
+    },
+    {
+      "id": "s4",
+      "narration": "問句和否定句有 does，does 已經帶了 s 的變化，後面的動詞就用原形。",
+      "elements": [
+        { "id": "does", "kind": "text", "content": "Does he play tennis?", "row": 7, "col": 0 },
+        { "id": "does-underline", "kind": "underline", "target": "does", "label": "有 does，動詞用原形", "color": "green" }
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "所以不能說 Does he plays。s 只出現一次。",
+      "elements": [
+        { "id": "bad", "kind": "text", "content": "✗ Does he plays tennis?", "row": 9, "col": 0, "color": "red" }
+      ]
+    }
+  ]
+}

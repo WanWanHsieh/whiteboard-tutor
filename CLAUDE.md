@@ -22,6 +22,7 @@
 - 追問（`POST /api/lessons/follow-up`）：前端送整份原課程＋step_id，後端回 1–4 步的新短白板；一次只追問一層。原課程屬不可信輸入，後端用 `validate_lesson`＋問題 300 字上限檢查。
 - POST 的 body 上限 64KB 由 `app/middleware.py`（純 ASGI）在 FastAPI 讀 body 前檢查；FastAPI dependency 做不到，不要改回 dependency。
 - 前端內建範例的追問寫在後端 `follow_ups/`，問題字串要與 `frontend/src/data/lessons` 一致（`normalize.test.ts` 會檢查）。
+- 新增示範題：在 `demo_lessons/` 加 JSON，並在 `follow_ups/` 至少配 1 個追問（測試會檢查）；提問區依 `subject` 分頁顯示，不用改前端。加完要在瀏覽器看過最後一步的版面。
 - 語音朗讀：`useSpeech`（Web Speech API），預設關閉，設定存 localStorage；開啟時自動播放等「畫完＋念完」才前進。
 
 ## 分階段（做法：主對話直接寫，每階段完成派 reviewer）
@@ -55,7 +56,6 @@
   - CI 的 action 版本（checkout@v4、setup-node@v4、setup-uv@v6）在 GitHub 實跑時確認有無淘汰警告。
   - nginx 尚未設定 CSP（Naive UI 會注入 inline style，需實測）；HSTS 在部署的 TLS 層加。
 - 次數限制用 `TRUSTED_PROXY_HOPS` 從 `X-Forwarded-For` 右邊取訪客 IP（ADR 0005）；docker compose 為 1，Render 的層數要先實測。
-- 6 個示範追問中，只有 2x+3、畢氏定理在瀏覽器看過版面，其餘只通過自動檢查。
 - 可評估改用 FastAPI 內建 `max_body_size` 取代自寫 middleware（未驗證其行為）。
 - `npm audit`：開發相依有 5 個 moderate（glob、minimatch），只影響開發工具。
 - Claude 模式第一次用真金鑰時要驗證：structured outputs 能否接受目前 schema（含選填欄位與 discriminated union）、`fallbacks="default"` 參數、產出版面品質。

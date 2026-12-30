@@ -34,6 +34,7 @@ export default {
     offline: '連不上後端伺服器，目前只能看下方的範例課程。',
     demoBadge: '示範模式',
     tryThese: '試試看：',
+    demoSubject: '範例問題的科目',
     preparing: '老師正在準備白板…',
     preparingHint: '完成後會自動開始講解',
   },

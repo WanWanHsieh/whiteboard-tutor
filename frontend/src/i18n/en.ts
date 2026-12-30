@@ -37,6 +37,7 @@ const en: typeof zhTW = {
     offline: "Can't reach the server. You can still watch the sample lessons below.",
     demoBadge: 'Demo mode',
     tryThese: 'Try:',
+    demoSubject: 'Sample question subject',
     preparing: 'Getting the whiteboard ready…',
     preparingHint: 'The lesson starts on its own when it’s ready',
   },

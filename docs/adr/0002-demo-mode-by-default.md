@@ -23,7 +23,7 @@
 ## 決定
 
 - `GENERATOR_MODE` 環境變數決定產生器，預設 `demo`：
-  - `demo`：`DemoLessonGenerator` 回傳 `backend/app/demo_lessons/*.json` 與 `follow_ups/*.json`，以正規化後的問題比對（NFKC、casefold、去除空白與標點）。
+  - `demo`：`DemoLessonGenerator` 回傳 `backend/app/demo_lessons/*.json` 與 `follow_ups/*.json`，以正規化後的問題比對（NFKC、casefold、去除空白與標點，但保留算式的運算符號）。
   - `claude`：`ClaudeLessonGenerator` 呼叫 `client.beta.messages.parse`（structured outputs）。
 - 兩者實作同一個 `LessonGenerator` Protocol（`generate`、`generate_follow_up`），服務層 `LessonService` 不知道是哪一種。
 - `/api/meta` 回傳目前模式、示範問題與示範追問，前端據此顯示「示範模式」標籤與建議問題。

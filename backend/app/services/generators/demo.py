@@ -37,13 +37,23 @@ class DemoFollowUp:
     draft: LessonDraft
 
 
+_UNIFY = str.maketrans({"−": "-", "–": "-", "—": "-", "⁄": "/"})
+_LOOKS_LIKE_MATH = re.compile(r"[+×÷*=<>]|[0-9][-/]|[-/][0-9]")
+# 算式只去掉這些標點，其他符號（括號、負號、根號…）一律保留：
+# 寧可回「找不到題目」，也不能把不同的算式當成同一題而給錯答案。「x^2」視同「x²」。
+_MATH_PUNCTUATION = re.compile(r"""[?,;:'"‘’“”。、「」『』]|\.(?![0-9])|\^(?=[0-9])""")
+_PUNCTUATION = re.compile(r"[\W_]")
+
+
 def normalize_question(text: str) -> str:
-    """忽略大小寫、全半形、空白與標點，讓「三角形面積怎麼算?」也能對到。
+    """忽略大小寫、全半形、空白與標點，讓「三角形面積怎麼算?」也能對到；算式會保留運算符號。
 
     前端 whiteboard/normalize.ts 用相同規則決定要顯示哪些建議追問。
     """
-    folded = unicodedata.normalize("NFKC", text).casefold()
-    return re.sub(r"[\s\W_]+", "", folded)
+    folded = unicodedata.normalize("NFKC", text).casefold().translate(_UNIFY)
+    compact = re.sub(r"\s+", "", folded)
+    noise = _MATH_PUNCTUATION if _LOOKS_LIKE_MATH.search(compact) else _PUNCTUATION
+    return noise.sub("", compact)
 
 
 def _draft_from(raw: dict[str, Any]) -> LessonDraft:

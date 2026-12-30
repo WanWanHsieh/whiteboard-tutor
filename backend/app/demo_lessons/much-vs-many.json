@@ -1,0 +1,51 @@
+{
+  "question": "much 和 many 怎麼分？",
+  "title": "much 還是 many",
+  "locale": "zh-TW",
+  "subject": "english",
+  "steps": [
+    {
+      "id": "s1",
+      "narration": "much 和 many 都是「很多」，要看後面的名詞能不能數。",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "much / many：很多", "row": 0, "col": 0, "size": "sm", "color": "blue" }
+      ]
+    },
+    {
+      "id": "s2",
+      "narration": "可以數的名詞用 many，而且名詞要用複數。不可數的名詞用 much。",
+      "elements": [
+        { "id": "many", "kind": "text", "content": "many + 可數複數", "row": 1, "col": 0 },
+        { "id": "much", "kind": "text", "content": "much + 不可數", "row": 1, "col": 2 }
+      ]
+    },
+    {
+      "id": "s3",
+      "narration": "書可以一本一本數，所以是 many books。水不能直接數，所以是 much water。",
+      "elements": [
+        { "id": "books", "kind": "text", "content": "many books", "row": 3, "col": 0, "size": "lg" },
+        { "id": "water", "kind": "text", "content": "much water", "row": 3, "col": 2, "size": "lg" },
+        { "id": "a1", "kind": "arrow", "from": "many", "to": "books" },
+        { "id": "a2", "kind": "arrow", "from": "much", "to": "water" }
+      ]
+    },
+    {
+      "id": "s4",
+      "narration": "問數量也一樣：How many books？How much water？問價錢用 How much。",
+      "elements": [
+        { "id": "q1", "kind": "text", "content": "How many books?", "row": 5, "col": 0 },
+        { "id": "q2", "kind": "text", "content": "How much water?", "row": 5, "col": 2 },
+        { "id": "q3", "kind": "text", "content": "How much is it?", "row": 6, "col": 2 },
+        { "id": "q3-underline", "kind": "underline", "target": "q3", "label": "問價錢", "color": "green" }
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "分不清楚的時候，用 a lot of 就好，可數和不可數都能接。",
+      "elements": [
+        { "id": "lot", "kind": "text", "content": "a lot of books / water", "row": 8, "col": 0 },
+        { "id": "lot-box", "kind": "box", "target": "lot", "label": "兩種都可以", "color": "green" }
+      ]
+    }
+  ]
+}

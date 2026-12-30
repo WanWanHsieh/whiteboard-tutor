@@ -1,4 +1,4 @@
-import type { Lesson, LessonLocale } from '@/types/lesson'
+import type { Lesson, LessonLocale, LessonSubject } from '@/types/lesson'
 import { LessonFormatError, parseLesson } from '@/whiteboard/parse'
 import { ApiError, requestJson } from './http'
 
@@ -7,6 +7,7 @@ export type GeneratorMode = 'demo' | 'claude'
 export interface DemoQuestion {
   question: string
   locale: LessonLocale
+  subject: LessonSubject
 }
 
 /** 示範模式能回答的追問（顯示成建議問題） */
@@ -24,8 +25,12 @@ export interface ApiMeta {
 
 function isDemoQuestion(value: unknown): value is DemoQuestion {
   if (typeof value !== 'object' || value === null) return false
-  const { question, locale } = value as Record<string, unknown>
-  return typeof question === 'string' && (locale === 'zh-TW' || locale === 'en')
+  const { question, locale, subject } = value as Record<string, unknown>
+  return (
+    typeof question === 'string' &&
+    (locale === 'zh-TW' || locale === 'en') &&
+    (subject === 'math' || subject === 'english')
+  )
 }
 
 function toDemoFollowUp(value: unknown): DemoFollowUp | null {

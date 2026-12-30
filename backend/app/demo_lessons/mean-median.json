@@ -1,0 +1,47 @@
+{
+  "question": "What's the difference between the mean and the median?",
+  "title": "Mean vs. median",
+  "locale": "en",
+  "subject": "math",
+  "steps": [
+    {
+      "id": "s1",
+      "narration": "Both describe the center of a group of numbers. Let's use these five numbers.",
+      "elements": [
+        { "id": "title", "kind": "text", "content": "Mean vs. median", "row": 0, "col": 0, "size": "sm", "color": "blue" },
+        { "id": "data", "kind": "math", "latex": "1,\\ 2,\\ 3,\\ 4,\\ 40", "row": 1, "col": 0, "size": "lg" }
+      ]
+    },
+    {
+      "id": "s2",
+      "narration": "For the mean, add everything up and divide by how many numbers there are. 50 divided by 5 is 10.",
+      "elements": [
+        { "id": "mean", "kind": "text", "content": "Mean", "row": 3, "col": 0, "color": "blue" },
+        { "id": "mean-m", "kind": "math", "latex": "\\frac{1+2+3+4+40}{5} = 10", "row": 3, "col": 1 }
+      ]
+    },
+    {
+      "id": "s3",
+      "narration": "For the median, put the numbers in order and take the middle one. Here it's 3.",
+      "elements": [
+        { "id": "median", "kind": "text", "content": "Median", "row": 5, "col": 0, "color": "blue" },
+        { "id": "median-m", "kind": "math", "latex": "1,\\ 2,\\ \\boxed{3},\\ 4,\\ 40", "row": 5, "col": 1 }
+      ]
+    },
+    {
+      "id": "s4",
+      "narration": "The 40 pulls the mean up to 10, but the median stays at 3.",
+      "elements": [
+        { "id": "data-underline", "kind": "underline", "target": "data", "label": "40 pulls the mean up" }
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "So when a few values are very large or very small, the median is often a better picture of what's typical.",
+      "elements": [
+        { "id": "tip", "kind": "text", "content": "Extreme values? Try the median.", "row": 7, "col": 0, "color": "green" },
+        { "id": "tip-box", "kind": "box", "target": "tip", "color": "green" }
+      ]
+    }
+  ]
+}
